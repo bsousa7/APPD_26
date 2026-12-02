@@ -92,12 +92,15 @@ def montar_base_psm(
     janela_pre: tuple[int, int] = (2008, 2010),
     janela_pos: tuple[int, int] = (2016, 2018),
     tipos_equipe_aps: list[str] | None = None,
+    janela_base_desfecho: tuple[int, int] | None = None,
 ) -> pd.DataFrame:
     """Base transversal do escore de propensão (PLANO.md, seção 4.4).
 
     Tratados: g entre `coortes_tratadas`; controles: nunca tratados (g = 0).
-    Covariáveis de 2010 + taxa pré (média de taxa_cv_dm na janela pré).
-    Desfecho: variação da taxa entre a janela pós e a pré (\"PSM-DiD\").
+    Covariáveis de 2010 + taxa pré (média de taxa_cv_dm em `janela_pre`).
+    Desfecho (\"PSM-DiD\"): taxa média em `janela_pos` menos a taxa média em
+    `janela_base_desfecho` (se None, usa `janela_pre`). Separar as janelas evita
+    que a mesma média seja covariável e base do desfecho.
     """
     unidade = painel_did.drop_duplicates("cod6")[["cod6", "g", "uf", "regiao"]]
     ini, fim = coortes_tratadas
@@ -119,7 +122,9 @@ def montar_base_psm(
     pos = media_periodo(painel_did, "taxa_cv_dm", *janela_pos).rename("taxa_pos")
     base = base.merge(pre, left_on="cod6", right_index=True, how="left")
     base = base.merge(pos, left_on="cod6", right_index=True, how="left")
-    base["delta_taxa"] = base["taxa_pos"] - base["taxa_pre"]
+    base_desfecho = media_periodo(painel_did, "taxa_cv_dm", *(janela_base_desfecho or janela_pre))
+    base = base.merge(base_desfecho.rename("taxa_base"), left_on="cod6", right_index=True, how="left")
+    base["delta_taxa"] = base["taxa_pos"] - base["taxa_base"]
     return base.reset_index(drop=True)
 
 

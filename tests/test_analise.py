@@ -78,6 +78,8 @@ def test_base_psm_e_descritiva():
     so01 = montar_base_psm(did, cov, tipos_equipe_aps=["01"])
     assert np.allclose(so01["equipes_aps_por_10mil"], [2.0, 1.0, 0.0])
     assert np.allclose(base["delta_taxa"], 0.0)  # taxas constantes no painel fictício
+    outra = montar_base_psm(did, cov, janela_base_desfecho=(2010, 2012))
+    assert np.allclose(outra["taxa_base"], outra["taxa_pre"])  # taxas constantes: mesma média
     tab = tabela_descritiva(base, {"pct_60_mais": "% 60+"})
     assert tab.iloc[0]["media_tratados"] == 10.5 and tab.iloc[-1]["media_tratados"] == 2
 

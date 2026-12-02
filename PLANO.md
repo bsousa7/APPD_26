@@ -5,7 +5,7 @@
 **Política avaliada:** Programa Academia da Saúde (Ministério da Saúde, Portaria GM/MS nº 719/2011; redefinido pela Portaria GM/MS nº 2.681/2013)
 **Entrega:** 31/12/2026
 **Execução:** Claude Code + repositório GitHub
-**Versão do plano:** 22/11/2026 (revisão 2: coortes a partir de 2013; ver "Registro de alterações" abaixo)
+**Versão do plano:** 02/12/2026 (revisão 3: decisões de desenho A–G antes da Fase 5; ver "Registro de alterações" abaixo)
 
 > Este plano foi construído a partir de três documentos, consultados em 21/11/2026:
 > - **Orientações para o Trabalho Final**, versão de 14/11/2026 (`trabalho/orientacoes.ipynb`).
@@ -21,6 +21,7 @@
 | 22/11/2026 | Pré-tratamento passa a 2008–2013 e as coortes começam em 2014–2015 (antes: pré 2008–2011 e coortes desde 2012). Amostra PSM: coortes 2014–2015. Nova robustez R7 (excluir a coorte 2014) e novo risco na seção 10 | O tipo de estabelecimento 74 só foi criado pela Portaria SAS/MS nº 24/2014; o teste de fumaça encontrou zero polos tipo 74 em DF, dez/2012. Decisão dos autores, registrada em `docs/decisoes.md` |
 | 22/11/2026 | **A alteração acima está em revisão** (provisória; substituída pela linha seguinte) | O teste de fumaça executado mostrou 137 polos tipo 74 em PE já em dez/2012: o tipo existe antes de 2014, e o zero do DF não vale para o país. O ano da primeira coorte será redefinido após a varredura nacional (`00_teste_acesso.ipynb`, seção 2b). Ver `docs/decisoes.md` |
 | 22/11/2026 | **Revisão 2 (vigente):** coortes a partir de 2013; pré-tratamento 2008–2012; municípios com polo tipo 74 já em 2011 ou 2012 saem da amostra principal; amostra PSM: coortes 2013–2015; R7 passa a ser "coortes a partir de 2014" | Varredura nacional do CNES-ST (dez/2008–dez/2016): nenhum polo tipo 74 até 2010; 300 municípios de uma vez em dez/2011 (22 UFs), provavelmente academias preexistentes recadastradas; +8 em 2012; expansão a partir de 2013 (+200), 2014 (+388) e 2015 (+345). Decisão dos autores, em `docs/decisoes.md` |
+| 02/12/2026 | **Revisão 3 (vigente):** covariável de atenção básica = equipes `TIPO_EQP` 01–04, 06, 07, 10, 11; desfecho do PSM = média 2016–2018 − média 2010–2012 (taxa 2008–2010 só como covariável); tratamento absorvente na análise principal; R1 redefinida como "polo estável" (exclui os 414 municípios com interrupção do polo), com o incentivo 8112 só como nota; nova R8 (painel até 2019, sem a pandemia) | Decisões A–G dos autores, em `docs/decisoes.md` |
 
 ---
 
@@ -257,7 +258,7 @@ O efeito esperado é **defasado**, porque mudanças de comportamento levam tempo
    - Vizinho mais próximo 1:1 com caliper de 0,2 DP do logit do escore, com reposição.
    - IPW com pesos ATT (tratados = 1; controles = e/(1−e)).
    - Opcional: duplamente robusto.
-6. **Desfecho do PSM:** variação da taxa de internação entre a média 2008–2010 e a média 2016–2018. É um "PSM-DiD" que dialoga com o Método 2.
+6. **Desfecho do PSM:** variação da taxa de internação entre a média 2010–2012 e a média 2016–2018 (a média 2008–2010 entra só como covariável). É um "PSM-DiD" que dialoga com o Método 2.
 7. **Diagnóstico:** tabela de balanceamento (média, DP, SMD) antes e depois, e love plot.
 8. **Inferência:** bootstrap com 1.000 réplicas (`SEMENTE`) e IC 95% por percentil.
 
@@ -278,13 +279,14 @@ O efeito esperado é **defasado**, porque mudanças de comportamento levam tempo
 
 | Teste | Descrição |
 |---|---|
-| R1 | Tratamento = polo com incentivo de custeio (códigos 81.12/81.13 no CNES), ou seja, polo "funcionando" |
+| R1 | Polo estável: exclui os municípios cujo polo some do CNES em algum ano após o primeiro (414); o incentivo de custeio (SGRUPHAB 8112, ~90 municípios) fica só como nota |
 | R2 | Excluir municípios com menos de 5 mil habitantes, onde as taxas são ruidosas |
 | R3 | Desfechos separados: hipertensão, AVC e diabetes |
 | R4 | Controles "ainda não tratados" no C&S |
 | R5 | Desfecho em log(1 + taxa) |
 | R6 | Mortalidade (SIM) como desfecho alternativo, se a série estiver completa |
 | R7 | Coortes a partir de 2014 (excluir também a coorte 2013, a mais próxima do recadastramento de 2011–2012) |
+| R8 | Painel até 2019, sem os anos da pandemia de COVID-19 (2020–2024), que derrubaram as internações em todas as coortes |
 | MDE | Efeito mínimo detectável com poder de 80% e α = 5%, a partir da variância residual e do número de clusters |
 
 ---
