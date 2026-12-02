@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrl}
+\toprule
+metodo & estimativa & ep & ic95\_inf & ic95\_sup & n & nota \\
+\midrule
+PSM: vizinho mais próximo 1:1 (caliper 0,2 DP) & -1,51 & 1,13 & -2,51 & 1,96 & 978 & Desfecho: variação 2016–2018 menos 2010–2012; modelo logit; 1000 réplicas \\
+PSM: vizinhos mais próximos 1:5 (caliper 0,2 DP) & 0,01 & 0,84 & -1,88 & 1,33 & 978 & Desfecho: variação 2016–2018 menos 2010–2012; modelo logit; 1000 réplicas \\
+PSM: IPW (pesos ATT) & -0,36 & 0,60 & -1,49 & 0,79 & 978 & Desfecho: variação 2016–2018 menos 2010–2012; modelo logit; 1000 réplicas \\
+PSM: duplamente robusto (AIPW) & -0,32 & 0,60 & -1,46 & 0,83 & 978 & Desfecho: variação 2016–2018 menos 2010–2012; modelo logit; 1000 réplicas \\
+DiD: TWFE & -0,28 & 0,35 & -0,97 & 0,41 & 5241 & Efeitos fixos de município e ano; EP clusterizado por município \\
+DiD: Callaway \& Sant'Anna (nunca tratados) & -0,15 & 0,37 & -0,87 & 0,57 & 5241 & ATT simples; controle: nunca tratados; período-base variável; sem covariáveis \\
+\bottomrule
+\end{tabular}

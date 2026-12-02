@@ -1,0 +1,7 @@
+metodo,estimativa,ep,ic95_inf,ic95_sup,n,nota
+"PSM: vizinho mais próximo 1:1 (caliper 0,2 DP)",-1.5138863159622615,1.1251680274566462,-2.5111757949524276,1.9637310067299458,978,Desfecho: variação 2016–2018 menos 2010–2012; modelo logit; 1000 réplicas
+"PSM: vizinhos mais próximos 1:5 (caliper 0,2 DP)",0.009098414199160593,0.8414209870513514,-1.8757202156014259,1.3333218093436865,978,Desfecho: variação 2016–2018 menos 2010–2012; modelo logit; 1000 réplicas
+PSM: IPW (pesos ATT),-0.35862072848340576,0.5998684923173255,-1.4870766230867247,0.7900895117383714,978,Desfecho: variação 2016–2018 menos 2010–2012; modelo logit; 1000 réplicas
+PSM: duplamente robusto (AIPW),-0.32499896606201417,0.5978051787408009,-1.4587288841720425,0.8311578266331942,978,Desfecho: variação 2016–2018 menos 2010–2012; modelo logit; 1000 réplicas
+DiD: TWFE,-0.28040149652513646,0.34970369514455085,-0.9658180394704078,0.40501504642013486,5241,Efeitos fixos de município e ano; EP clusterizado por município
+DiD: Callaway & Sant'Anna (nunca tratados),-0.1502394191169695,0.36872586298419635,-0.8729288307344449,0.572449992500506,5241,ATT simples; controle: nunca tratados; período-base variável; sem covariáveis

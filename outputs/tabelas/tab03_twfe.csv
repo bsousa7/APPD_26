@@ -1,0 +1,2 @@
+modelo,estimativa,ep,ic_inf,ic_sup,n_obs,n_municipios
+TWFE (efeitos fixos de município e ano),-0.28040149652513646,0.34970369514455085,-0.9658180394704078,0.40501504642013486,89097,5241
