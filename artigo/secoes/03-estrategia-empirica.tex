@@ -95,7 +95,9 @@ $g$ e ano $t$,
 usando como controle apenas os nunca tratados ($C = 1$) e, como período-base
 $b$, o ano anterior (período-base variável), e agrega os $ATT(g,t)$ em um
 efeito médio, por coorte e por tempo desde o tratamento.
-[CONFERIR: tipo de erro-padrão reportado pelo pacote \texttt{differences}.]
+Os erros-padrão são analíticos, obtidos das funções de influência no nível
+do município, sem \textit{bootstrap} (padrão do pacote \texttt{differences},
+versão 0.3.0).
 
 As hipóteses de identificação são tendências paralelas não condicionais (o
 estimador é aplicado sem covariáveis) entre cada coorte e os nunca tratados
