@@ -24,3 +24,6 @@ artigo/*.loq
 artigo/*.lgr
 .env
 .claude/settings.local.json
+
+# PDF do artigo: gerado por latexmk (versão final entra na Fase 9)
+artigo/main-artigo.pdf
