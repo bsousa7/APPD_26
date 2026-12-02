@@ -61,3 +61,12 @@ def test_bacon_reproduz_o_twfe():
     beta_dd = twfe_por_demeaning(p, "y")
     assert np.isclose((b["peso"] * b["estimativa"]).sum(), beta_dd, atol=1e-8)
     assert np.isclose(twfe(p, "y")["estimativa"], beta_dd, atol=1e-6)
+
+
+def test_callaway_santanna_com_covariaveis():
+    p = _painel()
+    rng = np.random.default_rng(1)
+    x = pd.Series(rng.normal(size=p["cod6"].nunique()), index=p["cod6"].unique())
+    p["x1"] = p["cod6"].map(x)
+    cs = callaway_santanna(p, "y", covariaveis=["x1"])
+    assert abs(cs["simples"]["estimativa"] + 2.0) < 0.3

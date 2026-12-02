@@ -1,13 +1,73 @@
 %% Discussão e limitações -- conteúdo exigido (PLANO.md, seção 2.4):
 %% O que se pode e o que não se pode afirmar; SUTVA (transbordamento); erro de medida no tratamento; ameaças à identificação. TEXTO DOS AUTORES.
+%% Texto dos autores (02/12/2026). Números via \valor{} (caderno 02).
+%%
+%% REVISAR (Claude Code, só forma e consistência):
+%% - "414 municípios" contava também municípios fora da amostra (polo já em
+%%   2011--2012). Na amostra DiD o número é \valor{nPerdeuPoloDiD} (é a
+%%   diferença de municípios entre a análise principal e a R1 na Tabela de
+%%   robustez); o texto agora usa esse número. No painel todo:
+%%   \valor{nPerdeuPoloTodos};
+%% - o placebo de apendicite com covariáveis de 2010 (nova linha na Tabela de
+%%   placebos: \valor{placeboApendCScov}; IC [\valor{placeboApendCScovInf};
+%%   \valor{placeboApendCScovSup}]) ainda não é discutido;
+%% - a revisão também apontou k = +11 no estudo de eventos C&S (identificado
+%%   só pela coorte 2013 em 2024) e a estimativa ponderada pela população
+%%   (\valor{robPonderado}); decidir se entram;
+%% - SUTVA (uso do polo por moradores de municípios vizinhos) é conteúdo
+%%   exigido (PLANO.md, 2.4) e não aparece no texto;
+%% - os três mecanismos do segundo parágrafo não têm referência.
 \section{Discussão e limitações}
 \label{sec:discussao-limitacoes}
 
-[PREENCHER (autores).]
-% Pontos já registrados em docs/decisoes.md que pedem discussão:
-% - SUTVA: uso do polo por moradores de municípios vizinhos;
-% - erro de medida no tratamento: recadastramento de 2011--2012; polos que
-%   somem do CNES (tratamento absorvente = intenção de tratar); incentivo
-%   SGRUPHAB 8112 registrado em poucos polos;
-% - pandemia de covid-19 (2020--2024) e a especificação R8;
-% - placebos (Tabela~\ref{tab:placebos}) e poder (Tabela~\ref{tab:mde}).
+Os resultados convergentes entre as estratégias de escore de propensão e de
+diferenças-em-diferenças escalonado indicam ausência de efeito
+estatisticamente significante da implantação do primeiro polo do Programa
+Academia da Saúde sobre as internações por doenças hipertensivas, AVC e
+diabetes no horizonte de 2008 a 2024. A análise de poder estatístico
+(Tabela~\ref{tab:mde}) qualifica esse achado: no estimador principal de
+Callaway e Sant'Anna, o efeito mínimo detectável (MDE) com poder de 80\% é de
+\valor{mdeCS} internação por 10 mil habitantes, equivalente a
+\valor{mdeCSpct}\% da taxa média pré-tratamento. Portanto, os dados permitem
+descartar reduções de média ou grande magnitude nas internações
+hospitalares, mas não excluem efeitos benéficos mais modestos (inferiores a
+\valor{mdeCSpct}\%) ou restritos a subgrupos populacionais diretamente
+engajados nas atividades dos polos.
+
+Três mecanismos substantivos ajudam a explicar a ausência de impacto
+agregado sobre a morbidade hospitalar. Primeiro, o tempo de maturação
+biológica e epidemiológica: intervenções de promoção da atividade física
+atuam na prevenção primária e secundária, exigindo adesão contínua ao longo
+de vários anos para alterar a trajetória de eventos cardiovasculares graves
+como o AVC. Segundo, a escala de cobertura populacional: a implantação de um
+único polo em um município --- frequentemente em bairros específicos ---
+atinge uma fração limitada da população adulta e idosa hipertensa ou
+diabética, diluindo o efeito no denominador municipal total. Terceiro, a
+heterogeneidade na operacionalização: a existência física e cadastral do
+polo não garante oferta ininterrupta de profissionais de educação física,
+insumos ou integração efetiva com as equipes de atenção básica.
+% TODO: referência -- evidências para os três mecanismos.
+
+Quatro limitações metodológicas devem ser ponderadas na interpretação das
+estimativas. Primeira, o erro de medida no tratamento: a variável de
+exposição baseia-se no registro administrativo do estabelecimento tipo 74 no
+CNES em dezembro de cada ano. Conforme documentado, \valor{nPerdeuPoloDiD}
+municípios da amostra deixam de apresentar polo ativo no cadastro em anos
+posteriores à implantação. Embora a especificação R1 (restrita a polos
+estáveis) confirme o resultado nulo (\valor{robPoloEstavel}; IC 95\%:
+[\valor{robPoloEstavelInf}; \valor{robPoloEstavelSup}]), o descompasso entre
+repasses financeiros de habilitação, funcionamento efetivo e atualização
+cadastral no CNES pode atenuar as estimativas na direção de zero. Segunda, o
+teste placebo com internações por apendicite apresentou coeficiente positivo
+e significante (\valor{placeboApendCS} no Callaway e Sant'Anna). Esse padrão
+sugere que municípios aderentes podem ter experimentado expansão paralela na
+capacidade diagnóstica, na regulação de urgência ou na oferta assistencial
+do SUS, o que elevaria o registro geral de internações e poderia mascarar
+eventuais reduções nas causas evitáveis. Terceira, o estudo de eventos de
+Callaway e Sant'Anna exibe uma oscilação pré-tratamento isolada em $k = -4$
+(\valor{eventoCSmenosQuatro}), embora os demais períodos anteriores ao
+programa sejam estatisticamente nulos. Quarta, a pandemia de COVID-19
+provocou retração abrupta nas internações em 2020--2021 em todas as coortes;
+contudo, o truncamento do painel em 2019 (R8) confirma a estabilidade da
+conclusão principal (\valor{robAteDezenove}; IC 95\%:
+[\valor{robAteDezenoveInf}; \valor{robAteDezenoveSup}]).

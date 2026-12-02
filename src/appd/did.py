@@ -159,19 +159,32 @@ def _achatar(agregado: pd.DataFrame) -> pd.DataFrame:
 
 
 def callaway_santanna(painel: pd.DataFrame, col_y: str, grupo_controle: str = "never_treated",
-                      col_peso: str | None = None, base_period: str = "varying") -> dict:
+                      col_peso: str | None = None, base_period: str = "varying",
+                      covariaveis: list[str] | None = None) -> dict:
     """ATT(g,t) de Callaway & Sant'Anna (2021) e as agregações simples, por evento e por coorte.
 
     `grupo_controle`: "never_treated" (análise principal) ou "not_yet_treated".
+    `covariaveis`: colunas fixas no tempo (medidas antes do tratamento); com elas,
+    tendências paralelas condicionais e estimador duplamente robusto (`est_method="dr"`).
+    Sem elas, tendências paralelas incondicionais.
     Erros-padrão analíticos (funções de influência), no nível do município.
     """
     from differences import ATTgt
 
-    dados = painel[["cod6", "ano", "g", col_y] + ([col_peso] if col_peso else [])].copy()
+    covariaveis = list(covariaveis or [])
+    colunas = ["cod6", "ano", "g", col_y] + ([col_peso] if col_peso else []) + covariaveis
+    dados = painel[colunas].copy()
+    if covariaveis:
+        assert dados[covariaveis].notna().all().all(), "covariáveis com faltantes"
+        assert (dados.groupby("cod6")[covariaveis].nunique() <= 1).all().all(), \
+            "covariáveis devem ser fixas no tempo"
     dados["g"] = dados["g"].where(dados["g"] > 0, np.nan)
     dados["cod6"] = dados["cod6"].astype("category").cat.codes  # entidade numérica
     att = ATTgt(data=dados.set_index(["cod6", "ano"]), cohort_column="g", base_period=base_period)
-    att.fit(formula=col_y, control_group=grupo_controle, weights_column=col_peso, progress_bar=False)
+    formula = f"{col_y} ~ {' + '.join(covariaveis)}" if covariaveis else col_y
+    extra = {"est_method": "dr"} if covariaveis else {}
+    att.fit(formula=formula, control_group=grupo_controle, weights_column=col_peso,
+            progress_bar=False, **extra)
     simples = _achatar(att.aggregate("simple"))
     return {"simples": {k: float(v) for k, v in simples.iloc[0].items()},
             "evento": _achatar(att.aggregate("event")).rename_axis("k").reset_index(),

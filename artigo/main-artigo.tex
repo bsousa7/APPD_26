@@ -16,6 +16,19 @@
 \graphicspath{{../outputs/figuras/}}
 
 \addbibresource{referencias.bib}
+
+%% Números citados no texto: \valor{chave}, definidos pelo caderno 02 em
+%% ../outputs/tabelas/numeros.tex (\defvalor{chave}{número}); nunca redigitar.
+%% Chave sem definição aparece como [chave] em negrito e gera aviso no log.
+\makeatletter
+\newcommand{\defvalor}[2]{\expandafter\def\csname appd@valor@#1\endcsname{#2}}
+\newcommand{\valor}[1]{%
+  \@ifundefined{appd@valor@#1}%
+    {\textbf{[#1]}\PackageWarning{artigo}{Valor '#1' indefinido: reexecute o caderno 02}}%
+    {\csname appd@valor@#1\endcsname}}
+\makeatother
+\InputIfFileExists{../outputs/tabelas/numeros.tex}{}%
+  {\PackageWarningNoLine{artigo}{../outputs/tabelas/numeros.tex nao encontrado: reexecute o caderno 02}}
 \input{config/dados}   % titulo, programa: fonte unica dos metadados
 
 %% Tabela vinda do caderno: titulo, rotulo, arquivo, fonte e nota

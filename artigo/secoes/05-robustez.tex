@@ -12,7 +12,11 @@ especificações alternativas e poder estatístico.
 \subsection{Placebos}
 
 O primeiro placebo troca o desfecho pelas internações por apendicite, que não
-deveriam responder ao programa. O segundo atribui o tratamento dois anos
+deveriam responder ao programa. O mesmo placebo é repetido com o estimador de Callaway e Sant'Anna
+condicionado às covariáveis de 2010 (porte, PIB per capita, percentual de
+idosos, leitos SUS, equipes de atenção básica e região), com tendências
+paralelas condicionais e estimador duplamente robusto. O segundo placebo
+atribui o tratamento dois anos
 antes do primeiro polo e usa só os anos anteriores ao tratamento real. A
 Tabela~\ref{tab:placebos} apresenta os resultados.
 
@@ -29,10 +33,11 @@ especificações alternativas: R1 exclui os municípios cujo polo deixa de
 constar no CNES em algum ano após o primeiro; R2 exclui os municípios com
 menos de 5 mil habitantes, onde as taxas são mais ruidosas; R3 separa os
 desfechos (doenças hipertensivas, AVC e diabetes); R4 usa os ainda não
-tratados como controles; R5 usa $\log(1 + \text{taxa})$; R6, mortalidade
-pelo SIM, não foi realizada [PREENCHER (autores): decisão sobre R6]; R7 começa as coortes
+tratados como controles; R5 usa $\log(1 + \text{taxa})$; R7 começa as coortes
 em 2014; R8 encerra o painel em 2019, antes da pandemia de covid-19; e a
-última linha pondera os municípios pela população de 2010.
+última linha pondera os municípios pela população de 2010. A especificação
+R6 do plano de análise, com a mortalidade do Sistema de Informações sobre
+Mortalidade (SIM) como desfecho, não foi realizada.
 
 % PREENCHER (autores): leitura das especificações.
 

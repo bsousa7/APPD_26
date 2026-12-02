@@ -133,3 +133,26 @@ def exportar_tabela(df: pd.DataFrame, pasta, nome: str, decimais: int = 2,
         tex = tex.rename(columns=rotulos)
     corpo = tex.to_latex(index=False, escape=True, column_format=alinhamento)
     (pasta / f"{nome}.tex").write_text(corpo, encoding="utf-8")
+
+
+def exportar_numeros(valores: dict[str, tuple[float, int]], pasta, nome: str = "numeros") -> None:
+    """Grava `nome.tex` com um \\defvalor{chave}{número} por valor citado no texto do artigo.
+
+    `valores`: chave (só letras) -> (valor, casas decimais). Os números saem no padrão
+    brasileiro, como nas tabelas; o artigo os lê com \\valor{chave}, sem redigitar.
+    Grava também `nome.csv` (chave, valor bruto) para conferência.
+    """
+    from pathlib import Path
+
+    pasta = Path(pasta)
+    linhas, brutos = [], []
+    for chave, (valor, decimais) in valores.items():
+        if not chave.isalpha():
+            raise ValueError(f"chave inválida para LaTeX: {chave!r}")
+        if valor is None or not np.isfinite(valor):
+            raise ValueError(f"valor ausente: {chave}")
+        linhas.append(f"\\defvalor{{{chave}}}{{{_numero_br(float(valor), decimais)}}}")
+        brutos.append({"chave": chave, "valor": float(valor), "decimais": decimais})
+    cabecalho = "% Gerado pelo caderno 02_analise (estimacao.exportar_numeros). Não editar à mão."
+    (pasta / f"{nome}.tex").write_text(cabecalho + "\n" + "\n".join(linhas) + "\n", encoding="utf-8")
+    pd.DataFrame(brutos).to_csv(pasta / f"{nome}.csv", index=False)

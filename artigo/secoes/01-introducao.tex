@@ -1,16 +1,57 @@
 %% Introdução -- conteúdo exigido (PLANO.md, seção 2.4):
 %% Política e mecanismo; literatura (no mínimo 3 referências verificadas); pergunta causal; estimando (ATT); unidade de análise (município × ano).
-%% TEXTO DOS AUTORES. Roteiro abaixo (PLANO.md, seções 1 e 4.1); citações só
-%% com referências verificadas (CLAUDE.md, regra 7).
+%% Texto dos autores (02/12/2026). Números via \valor{} (caderno 02).
+%%
+%% REVISAR (Claude Code, só forma e consistência):
+%% - a seção exige no mínimo 3 referências; hoje não cita nenhuma. Já estão no
+%%   .bib: guarda2023, rodrigues2021 (avaliações do programa em PE),
+%%   cunningham2021. As portarias 719/2011 e 2.681/2013 ainda não têm entrada;
+%% - "mais de 2.500 municípios" foi trocado pelo número do caderno
+%%   (\valor{nMunPoloUltimoAno}: municípios com polo tipo 74 no CNES em
+%%   dezembro de 2024, antes das exclusões da amostra).
 \section{Introdução}
 \label{sec:introducao}
 
-[PREENCHER (autores): a política e o mecanismo esperado.]
-% Roteiro: (1) o Programa Academia da Saúde e o polo (tipo 74 no CNES);
-% (2) mecanismo: polo -> atividade física -> controle de PA e glicemia ->
-%     menos internações; efeito defasado;
-% (3) literatura (>= 3 referências verificadas): chaves já no .bib --
-%     guarda2023, rodrigues2021, cunningham2021 (e as de métodos);
-%     portarias, Barros (2024) e Gertler et al. (2018) ainda sem entrada;
-% (4) pergunta causal, estimando (ATT) e unidade (município x ano, 2008--2024);
-% (5) o que o artigo faz (PSM e DiD) e roteiro das seções.
+As doenças crônicas não transmissíveis (DCNTs), em especial as doenças
+cardiovasculares e o diabetes mellitus, constituem a principal causa de
+morbimortalidade e de internações evitáveis no Sistema Único de Saúde (SUS).
+% TODO: referência -- fonte para "principal causa de morbimortalidade e de internações evitáveis".
+Como resposta estruturante no âmbito da atenção primária e da promoção da
+saúde, o Ministério da Saúde instituiu, em 2011, o Programa Academia da Saúde
+(Portaria GM/MS nº 719/2011, posteriormente redefinida pela Portaria GM/MS
+nº 2.681/2013).
+% TODO: referência -- entradas das Portarias GM/MS 719/2011 e 2.681/2013 no .bib.
+O programa consiste na implantação de espaços públicos dotados de
+infraestrutura, equipamentos e profissionais qualificados --- frequentemente
+articulados às equipes da Estratégia Saúde da Família (ESF) e aos Núcleos de
+Apoio à Saúde da Família (NASF) --- para a oferta gratuita de práticas
+corporais, atividade física, orientação alimentar e ações de educação em
+saúde.
+
+O mecanismo causal esperado que vincula a implantação de um polo à redução de
+internações hospitalares opera em três etapas sequenciais: (i) ampliação do
+acesso regular à atividade física supervisionada e ao acompanhamento
+multiprofissional na comunidade; (ii) melhora no controle metabólico e
+hemodinâmico dos usuários, reduzindo a incidência e a descompensação clínica
+de hipertensão arterial sistêmica e diabetes; e (iii) consequente diminuição
+das internações por condições sensíveis à atenção primária (ICSAP), incluindo
+crises hipertensivas, acidentes vasculares cerebrais (AVC) e complicações
+agudas do diabetes. Apesar da expressiva expansão territorial do programa ---
+que alcançou \valor{nMunPoloUltimoAno} municípios brasileiros em 2024 ---,
+ainda são escassas as avaliações causais de abrangência nacional que
+mensurem seu impacto efetivo sobre desfechos hospitalares de alta relevância
+fiscal e sanitária.
+% TODO: referência -- citar aqui as avaliações existentes (ex.: guarda2023, rodrigues2021).
+
+Este trabalho preenche essa lacuna ao estimar o efeito médio do tratamento
+sobre os tratados (ATT) decorrente da implantação do primeiro polo do
+Programa Academia da Saúde nos municípios brasileiros entre 2008 e 2024.
+Utilizando dados administrativos oficiais do CNES, do SIH/SUS e do IBGE em um
+desenho quase-experimental, combinamos estratégias baseadas em seleção em
+observáveis (pareamento e ponderação por escore de propensão) e em tendências
+paralelas com adoção escalonada (TWFE e Callaway e Sant'Anna). Os resultados
+contribuem para a literatura de avaliação de políticas públicas de saúde no
+Brasil ao demonstrar que, embora a expansão dos polos tenha ocorrido de forma
+ampla, não se detectam reduções estatisticamente significantes nas
+internações hospitalares analisadas dentro da capacidade de detecção da
+amostra.

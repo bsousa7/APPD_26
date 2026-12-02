@@ -341,3 +341,18 @@ def test_exportar_tabela_para_o_artigo(tmp_path):
     from appd.estimacao import _numero_br
     assert [_numero_br(-0.001, 2), _numero_br(-0.4, 0), _numero_br(-2.5, 1)] == ["0,00", "0", "\u22122,5"]
     assert list(pd.read_csv(tmp_path / "t.csv").columns) == ["metodo", "estimativa", "n", "interno"]
+
+
+def test_exportar_numeros_para_o_artigo(tmp_path):
+    from appd.estimacao import exportar_numeros
+
+    exportar_numeros({"attCS": (-0.1502, 2), "nMun": (5241, 0)}, tmp_path)
+    tex = (tmp_path / "numeros.tex").read_text(encoding="utf-8")
+    assert "\\defvalor{attCS}{−0,15}" in tex
+    assert "\\defvalor{nMun}{5.241}" in tex
+    assert (tmp_path / "numeros.csv").exists()
+    import pytest
+    with pytest.raises(ValueError):
+        exportar_numeros({"att_cs": (1.0, 2)}, tmp_path)
+    with pytest.raises(ValueError):
+        exportar_numeros({"x": (float("nan"), 2)}, tmp_path)

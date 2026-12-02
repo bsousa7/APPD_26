@@ -1,7 +1,40 @@
 %% RESUMO DO ARTIGO -- ate 250 palavras (orientacoes, secao 5), paragrafo unico.
-%% Deve conter: pergunta, dados, metodos, resultado principal com magnitude e
-%% IC 95%, conclusao. Escrever por ultimo (PLANO.md, Fase 7). Palavras-chave
-%% ficam em config/dados.tex.
+%% Texto dos autores (02/12/2026). Números via \valor{} (caderno 02), nunca
+%% redigitados. Palavras-chave ficam em config/dados.tex.
+%%
+%% REVISAR (Claude Code, só forma e consistência):
+%% - o texto tem mais de 250 palavras (contar no PDF) e precisa ser encurtado;
+%% - "convergente ... com os estimadores baseados em escore de propensão": os
+%%   ICs do PSM incluem zero, mas as estimativas pontuais vão de -1,51 (1:1) a
+%%   0,01 (1:5) (Tabela de síntese); conferir se "convergente" descreve isso;
+%% - "possuem magnitude inferior a esse limiar": o MDE é o menor efeito
+%%   detectável com 80% de poder; a afirmação direta sobre a magnitude vem do
+%%   IC 95% (limite inferior \valor{attCSInf}).
 \begin{resumo}
-[PREENCHER: resumo redigido pelos autores ao final da Fase 7.]
+Este artigo avalia o efeito da implantação do primeiro polo do Programa
+Academia da Saúde sobre as internações hospitalares por condições sensíveis à
+prevenção cardiovascular e metabólica --- doenças hipertensivas, doenças
+cerebrovasculares (AVC) e diabetes mellitus --- nos municípios brasileiros
+entre 2008 e 2024. A análise combina registros administrativos do Cadastro
+Nacional de Estabelecimentos de Saúde (CNES), do Sistema de Informações
+Hospitalares do SUS (SIH/SUS) e do IBGE em um painel de \valor{nMunDiD}
+municípios (coortes tratadas entre 2013 e 2024 e \valor{nNuncaTratados}
+municípios nunca tratados). Para estimar o efeito médio do tratamento sobre
+os tratados (ATT), empregam-se métodos de pareamento e ponderação por escore
+de propensão (vizinho mais próximo, IPW e estimador duplamente robusto) para
+as coortes de 2013--2015, bem como modelos de diferenças-em-diferenças com
+efeitos fixos bidirecionais (TWFE) e o estimador de Callaway e Sant'Anna para
+adoção escalonada. Os resultados não indicam redução estatisticamente
+significante nas taxas de internação após a implantação do primeiro polo: a
+estimativa principal de Callaway e Sant'Anna é de \valor{attCS} internações
+por 10 mil habitantes (IC 95\%: [\valor{attCSInf}; \valor{attCSSup}]),
+convergente com o TWFE (\valor{attTWFE}; IC 95\%: [\valor{attTWFEInf};
+\valor{attTWFESup}]) e com os estimadores baseados em escore de propensão. Os
+achados mantêm-se estáveis em especificações alternativas (exclusão de polos
+intermitentes, municípios com menos de 5 mil habitantes, desagregação por
+grupo de causas e truncamento pré-pandemia em 2019). A análise de poder
+revela um efeito mínimo detectável (MDE) de \valor{mdeCSpct}\% sobre a taxa
+basal no modelo principal, sugerindo que eventuais benefícios da política
+sobre desfechos hospitalares agudos possuem magnitude inferior a esse limiar
+no horizonte analisado.
 \end{resumo}
