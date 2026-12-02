@@ -92,17 +92,44 @@ def mde(ep: float, alpha: float = 0.05, poder: float = 0.80) -> float:
     return float((stats.norm.ppf(1 - alpha / 2) + stats.norm.ppf(poder)) * ep)
 
 
-def exportar_tabela(df: pd.DataFrame, pasta, nome: str, decimais: int = 2) -> None:
-    """Grava `nome`.csv e `nome`.tex (corpo da tabela para \\input no artigo).
+def _numero_br(v: float, decimais: int) -> str:
+    """1234.5 -> '1.234,50'; -0.36 -> '−0,36' (padrão brasileiro, sinal de menos tipográfico)."""
+    if round(v, decimais) == 0:
+        v = 0.0  # evita "−0,00"
+    texto = f"{v:,.{decimais}f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    return "\u2212" + texto[1:] if texto.startswith("-") else texto
 
-    O .tex usa booktabs e não inclui legenda nem rótulo: título, fonte e nota
-    ficam no ambiente table do artigo (PLANO.md, seção 8.2).
+
+def exportar_tabela(df: pd.DataFrame, pasta, nome: str, decimais: int = 2,
+                    rotulos: dict[str, str] | None = None, colunas: list[str] | None = None) -> None:
+    """Grava `nome`.csv (todas as colunas, nomes originais) e `nome`.tex (corpo
+    da tabela para \\input no artigo).
+
+    No .tex: só `colunas` (se dadas), cabeçalhos trocados por `rotulos`, números
+    no padrão brasileiro (vírgula decimal; inteiros com separador de milhar),
+    texto à esquerda e números à direita, booktabs. Título, fonte e nota ficam
+    no ambiente table do artigo (PLANO.md, seção 8.2).
     """
     from pathlib import Path
 
     pasta = Path(pasta)
     pasta.mkdir(parents=True, exist_ok=True)
     df.to_csv(pasta / f"{nome}.csv", index=False)
-    tex = df.to_latex(index=False, float_format=lambda v: f"{v:,.{decimais}f}".replace(",", "X")
-                      .replace(".", ",").replace("X", "."), na_rep="", escape=True)
-    (pasta / f"{nome}.tex").write_text(tex, encoding="utf-8")
+
+    tex = df[colunas].copy() if colunas else df.copy()
+    alinhamento = ""
+    for col in tex.columns:
+        serie = tex[col]
+        if pd.api.types.is_numeric_dtype(serie) and not pd.api.types.is_bool_dtype(serie):
+            validos = serie.dropna()
+            inteiro = len(validos) > 0 and np.allclose(validos, np.round(validos))
+            tex[col] = [("" if pd.isna(v) else _numero_br(float(v), 0 if inteiro else decimais))
+                        for v in serie]
+            alinhamento += "r"
+        else:
+            tex[col] = serie.astype("string").fillna("")
+            alinhamento += "l"
+    if rotulos:
+        tex = tex.rename(columns=rotulos)
+    corpo = tex.to_latex(index=False, escape=True, column_format=alinhamento)
+    (pasta / f"{nome}.tex").write_text(corpo, encoding="utf-8")

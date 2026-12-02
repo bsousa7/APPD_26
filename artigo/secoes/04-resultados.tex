@@ -1,6 +1,79 @@
 %% Resultados -- conteúdo exigido (PLANO.md, seção 2.4):
 %% Tabelas com estimativa, EP e IC 95\% (tab03, tab04, tab08); love plot (fig05); estudo de eventos (fig06, fig08). Números somente via \texttt{\textbackslash input} de outputs/tabelas.
+%%
+%% ESTRUTURA [IA: Claude Code]: as tabelas e figuras estão inseridas e citadas
+%% na ordem. A descrição e a interpretação dos resultados são dos autores
+%% (CLAUDE.md, regra 6). Não digitar números: remeter às tabelas.
 \section{Resultados}
 \label{sec:resultados}
 
-% PREENCHER: redação dos autores.
+Esta seção apresenta primeiro o pareamento por escore de propensão e depois
+as diferenças-em-diferenças. A Tabela~\ref{tab:sintese}, ao final, reúne os
+estimadores.
+
+\subsection{Escore de propensão}
+
+A Figura~\ref{fig:suporte} mostra a distribuição do escore nos dois grupos e
+a região de suporte comum, e a Figura~\ref{fig:loveplot} e a
+Tabela~\ref{tab:balanceamento} mostram o balanceamento das covariáveis antes
+e depois do ajuste.
+
+% PREENCHER (autores): sobreposição, municípios fora do suporte (Tabela A),
+% balanceamento alcançado em cada estimador.
+
+\figuracaderno{Distribuição do escore de propensão por grupo e suporte comum}%
+  {fig:suporte}{fig04_suporte_comum}{0.85\textwidth}%
+  {Tratados = primeiro polo entre 2013 e 2015; controles = nunca tratados. Escore estimado por regressão logística.}
+
+\figuracaderno{Diferença média padronizada das covariáveis antes e depois do ajuste}%
+  {fig:loveplot}{fig05_loveplot}{0.85\textwidth}%
+  {Linhas verticais em $\pm 0{,}1$.}
+
+\tabelacaderno{Balanceamento das covariáveis: diferença média padronizada}%
+  {tab:balanceamento}{tab02_balanceamento}%
+  {SMD calculada com o desvio-padrão combinado da amostra original.}
+
+% PREENCHER (autores): estimativas do PSM (Tabela~\ref{tab:sintese}) e
+% leitura dos intervalos de bootstrap.
+
+\subsection{Diferenças-em-diferenças}
+
+A Tabela~\ref{tab:twfe} apresenta a estimativa do modelo TWFE da
+Equação~\eqref{eq:twfe}, e a Figura~\ref{fig:eventos} o estudo de eventos da
+Equação~\eqref{eq:eventos}. A Figura~\ref{fig:bacon} mostra a decomposição de
+Goodman-Bacon. A Tabela~\ref{tab:cs} e a Figura~\ref{fig:cs-evento}
+apresentam o estimador de Callaway e Sant'Anna, agregado no efeito médio, por
+coorte e por tempo desde o tratamento.
+
+% PREENCHER (autores): pré-tendências (teste de Wald), estimativa TWFE,
+% pesos da decomposição, ATT de C&S e efeitos dinâmicos.
+
+\tabelacaderno{Efeito do primeiro polo: modelo de efeitos fixos bidirecionais (TWFE)}%
+  {tab:twfe}{tab03_twfe}%
+  {Desfecho: internações por doenças hipertensivas, AVC e diabetes por 10 mil habitantes. Erros-padrão agrupados por município. IC de 95\%.}
+
+\figuracaderno{Estudo de eventos (TWFE): efeito por ano relativo ao primeiro polo}%
+  {fig:eventos}{fig06_estudo_eventos}{0.85\textwidth}%
+  {Referência: $k = -1$. Extremos agrupados em $k \le -4$ e $k \ge 6$. Barras: IC de 95\%, erros agrupados por município.}
+
+\figuracaderno{Decomposição de Goodman-Bacon da estimativa TWFE}%
+  {fig:bacon}{fig07_bacon}{0.85\textwidth}%
+  {Cada ponto é uma comparação $2 \times 2$; a média ponderada das comparações reproduz a estimativa TWFE.}
+
+\tabelacaderno{Efeito do primeiro polo: estimador de Callaway e Sant'Anna}%
+  {tab:cs}{tab04_cs}%
+  {Controles: nunca tratados; período-base variável. Agregação simples e por coorte. IC de 95\%.}
+
+\figuracaderno{Efeito por tempo desde o primeiro polo (Callaway e Sant'Anna)}%
+  {fig:cs-evento}{fig08_cs_evento}{0.85\textwidth}%
+  {Controles: nunca tratados. Barras: IC de 95\%.}
+
+\subsection{Síntese}
+
+A Tabela~\ref{tab:sintese} reúne as estimativas dos seis estimadores.
+
+% PREENCHER (autores): comparação entre métodos e leitura conjunta.
+
+\tabelacaderno{Efeito do Programa Academia da Saúde: síntese dos estimadores}%
+  {tab:sintese}{tab08_sintese}%
+  {PSM: desfecho = média 2016--2018 menos média 2010--2012, coortes 2013--2015; IC por \textit{bootstrap} (1.000 réplicas, percentil). DiD: painel 2008--2024, coortes 2013--2024.}

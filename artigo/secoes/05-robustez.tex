@@ -1,6 +1,54 @@
 %% Robustez -- conteúdo exigido (PLANO.md, seção 2.4):
 %% Especificações R1--R8; placebos (tab05); robustez (tab06); poder e MDE (tab07).
+%%
+%% ESTRUTURA [IA: Claude Code]: descrição das especificações (PLANO.md, 4.6) e
+%% tabelas inseridas. A leitura dos resultados é dos autores.
 \section{Robustez}
 \label{sec:robustez}
 
-% PREENCHER: redação dos autores.
+Três conjuntos de verificações complementam a análise principal: placebos,
+especificações alternativas e poder estatístico.
+
+\subsection{Placebos}
+
+O primeiro placebo troca o desfecho pelas internações por apendicite, que não
+deveriam responder ao programa. O segundo atribui o tratamento dois anos
+antes do primeiro polo e usa só os anos anteriores ao tratamento real. A
+Tabela~\ref{tab:placebos} apresenta os resultados.
+
+% PREENCHER (autores): leitura dos placebos.
+
+\tabelacaderno{Testes placebo}%
+  {tab:placebos}{tab05_placebos}%
+  {IC de 95\%. Erros-padrão agrupados por município.}
+
+\subsection{Especificações alternativas}
+
+A Tabela~\ref{tab:robustez} repete o estimador de Callaway e Sant'Anna sob
+especificações alternativas: R1 exclui os municípios cujo polo deixa de
+constar no CNES em algum ano após o primeiro; R2 exclui os municípios com
+menos de 5 mil habitantes, onde as taxas são mais ruidosas; R3 separa os
+desfechos (doenças hipertensivas, AVC e diabetes); R4 usa os ainda não
+tratados como controles; R5 usa $\log(1 + \text{taxa})$; R7 começa as coortes
+em 2014; R8 encerra o painel em 2019, antes da pandemia de covid-19; e a
+última linha pondera os municípios pela população de 2010.
+% PREENCHER (autores): decisão sobre R6 (mortalidade, SIM), hoje não realizada.
+
+% PREENCHER (autores): leitura das especificações.
+
+\tabelacaderno{Especificações alternativas (Callaway e Sant'Anna)}%
+  {tab:robustez}{tab06_robustez}%
+  {IC de 95\%. Municípios e tratados: número de municípios na amostra de cada especificação.}
+
+\subsection{Poder estatístico}
+
+A Tabela~\ref{tab:mde} apresenta o efeito mínimo detectável (MDE) de cada
+estimador, com poder de 80\% e nível de significância de 5\%
+($\text{MDE} \approx 2{,}8 \times \text{EP}$), em valor absoluto e como
+percentual da taxa média de internações dos tratados em 2010--2012.
+
+% PREENCHER (autores): o que o MDE permite e não permite afirmar.
+
+\tabelacaderno{Efeito mínimo detectável (poder de 80\%, $\alpha = 5\%$)}%
+  {tab:mde}{tab07_mde}%
+  {MDE $= (z_{0,975} + z_{0,80}) \times \text{EP}$.}

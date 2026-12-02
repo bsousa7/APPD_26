@@ -1,6 +1,44 @@
-%% APENDICES (opcional): dicionario de variaveis, tabelas extras, link do repositorio.
+%% APENDICES: tabelas e figuras complementares do caderno 02 e repositorio.
+%% Nao contam no limite de 8--15 paginas (PLANO.md, secao 2.4).
 \apendice{Repositório e reprodutibilidade}
+\label{ap:repositorio}
 
 Código, cadernos executados e registro de uso de IA:
 \url{https://github.com/bsousa7/APPD_26}.
 % Atualizar se o repositorio for renomeado para TrabalhoFinal_APPD_<sobrenomes>.
+
+\apendice{Tabelas e figuras complementares}
+\label{ap:complementares}
+
+\tabelacaderno{Construção da amostra: municípios excluídos por regra}%
+  {tab:exclusoes}{tabA1_exclusoes}{}
+
+\tabelacaderno{Taxa média de internações por grupo de coorte e ano}%
+  {tab:tendencias-apendice}{tabA2_tendencias}%
+  {Internações por doenças hipertensivas, AVC e diabetes por 10 mil habitantes. Valores da Figura~\ref{fig:tendencias}.}
+
+\tabelacaderno{Desempenho dos modelos de escore de propensão}%
+  {tab:escore-modelos}{tabA3_escore_modelos}%
+  {AUC = área sob a curva ROC; Brier = erro quadrático médio da probabilidade prevista.}
+
+\figuracaderno{Curva de calibração dos modelos de escore de propensão}%
+  {fig:calibracao}{figA1_calibracao}{0.6\textwidth}{}
+
+\tabelacaderno{Suporte comum: municípios antes e depois do corte}%
+  {tab:suporte}{tabA4_suporte_comum}{}
+
+\tabelacaderno{Estimadores por escore de propensão, com \textit{bootstrap}}%
+  {tab:psm}{tabA5_psm_att}%
+  {Percentil do ponto: posição da estimativa pontual na distribuição \textit{bootstrap}.}
+
+\tabelacaderno{Estudo de eventos (TWFE): coeficientes}%
+  {tab:eventos-coef}{tabA6_estudo_eventos_twfe}%
+  {Valores da Figura~\ref{fig:eventos}.}
+
+\tabelacaderno{Decomposição de Goodman-Bacon por tipo de comparação}%
+  {tab:bacon}{tabA7_bacon}%
+  {Valores da Figura~\ref{fig:bacon}.}
+
+\tabelacaderno{Callaway e Sant'Anna: efeito por tempo desde o primeiro polo}%
+  {tab:cs-evento}{tabA8_cs_evento}%
+  {Valores da Figura~\ref{fig:cs-evento}.}

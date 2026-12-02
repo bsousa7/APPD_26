@@ -1,6 +1,99 @@
 %% Dados -- conteúdo exigido (PLANO.md, seção 2.4):
 %% Fontes com link e data de acesso (CNES, SIH/SUS, IBGE); período; cobertura; construção de D, Y e X; decisões de limpeza com contagens; descritivas (tab01, fig02, fig03).
+%%
+%% RASCUNHO [IA: Claude Code, a revisar pelos autores]. Texto descritivo montado
+%% a partir de PLANO.md e docs/decisoes.md (decisões dos autores). Os autores
+%% devem reescrever com a própria voz. Contagens e estatísticas vêm só das
+%% tabelas e figuras do caderno 02 (nenhum número de resultado digitado aqui).
 \section{Dados}
 \label{sec:dados}
 
-% PREENCHER: redação dos autores.
+A unidade de análise é o município brasileiro em cada ano, de 2008 a 2024.
+Todas as bases são baixadas e processadas por código, nos cadernos
+\texttt{01\_extracao} e \texttt{02\_analise} do repositório
+(Apêndice A), a partir das fontes originais.
+
+\subsection{Fontes}
+
+O tratamento vem do Cadastro Nacional de Estabelecimentos de Saúde (CNES),
+arquivo de estabelecimentos (ST), na competência de dezembro de cada ano. Os
+desfechos vêm das Autorizações de Internação Hospitalar (AIH) reduzidas do
+Sistema de Informações Hospitalares do SUS (SIH/SUS, arquivo RD), por mês de
+competência. Ambos foram obtidos do servidor FTP do DATASUS
+(\url{ftp://ftp.datasus.gov.br/dissemin/publicos/}) por meio da biblioteca
+PySUS, com acesso em [PREENCHER: data de acesso]. As covariáveis de atenção
+básica e de leitos vêm dos arquivos de equipes (EP) e de leitos (LT) do CNES,
+de dezembro de 2010. População residente estimada, Produto Interno Bruto (PIB)
+municipal e estrutura etária do Censo 2010 vêm do Sistema IBGE de Recuperação
+Automática (SIDRA), tabelas 6579, 5938 e 1378
+(\url{https://sidra.ibge.gov.br}), e a lista de municípios vem da API de
+localidades do IBGE, com acesso em [PREENCHER: data de acesso].
+% TODO: referência -- documentação do CNES, do SIH/SUS e do PySUS, se citadas.
+
+\subsection{Tratamento}
+
+O tratamento é a presença de ao menos um estabelecimento do tipo 74 (Polo
+Academia da Saúde) no CNES do município em dezembro do ano. A coorte~$g$ de um
+município é o ano do seu primeiro polo; municípios que nunca tiveram polo até
+2024 formam o grupo de comparação. O tratamento é absorvente: uma vez tratado,
+o município permanece tratado, o que corresponde a uma leitura de intenção de
+tratar a partir do primeiro polo. Os municípios cujo polo deixa de constar no
+CNES em algum ano posterior ao primeiro são mantidos na análise principal e
+excluídos em uma das especificações de robustez (Seção~\ref{sec:robustez}).
+
+O tipo 74 aparece no CNES pela primeira vez em dezembro de 2011, de uma só vez
+em várias unidades da federação, o que sugere o recadastramento de academias
+preexistentes. Por isso, os municípios com polo já em 2011 ou 2012 saem da
+amostra, e as coortes começam em 2013. Os municípios instalados durante o
+período, sem população em algum ano, também saem. A
+Tabela~\ref{tab:exclusoes}, no Apêndice, registra quantos municípios cada
+regra exclui. A Figura~\ref{fig:coortes} mostra o número de municípios em cada
+coorte.
+
+\figuracaderno{Municípios por ano do primeiro Polo Academia da Saúde (coorte)}%
+  {fig:coortes}{fig02_coortes}{\textwidth}%
+  {Polo = estabelecimento do tipo 74 no CNES em dezembro. Exclui municípios com polo em 2011 ou 2012.}
+
+\subsection{Desfechos}
+
+O desfecho principal é a taxa de internações por doenças hipertensivas
+(CID-10 I10--I15), doenças cerebrovasculares (I60--I69) e diabetes
+(E10--E14), por 10 mil habitantes, segundo o diagnóstico principal e o
+município de residência do paciente. Contam-se apenas as AIHs do tipo normal
+(campo \texttt{IDENT} igual a 1), excluindo as de longa permanência, como no
+TabNet. Com esse recorte, o caderno reproduz exatamente as contagens do
+TabNet para os casos conferidos (\texttt{docs/validacao/} no repositório). As
+internações por apendicite (K35--K38), que não deveriam responder ao programa,
+servem de desfecho placebo. O denominador é a população estimada do IBGE; os
+anos sem estimativa na tabela 6579 (2010, 2022 e 2023) são interpolados
+linearmente. Os códigos de município do Distrito Federal usados pelo DATASUS
+(regiões administrativas) são unificados em Brasília, que é um único
+município no IBGE.
+
+\subsection{Covariáveis}
+
+As covariáveis são medidas antes do tratamento: população e PIB per capita de
+2010, percentual da população com 60 anos ou mais no Censo 2010, leitos SUS
+por mil habitantes e equipes de atenção básica por 10 mil habitantes em
+dezembro de 2010, região e taxa média de internações do desfecho em
+2008--2010. As equipes de atenção básica incluem Saúde da Família (inclusive
+ribeirinha e fluvial), agentes comunitários de saúde e Núcleos de Apoio à
+Saúde da Família, e excluem saúde bucal isolada e atenção domiciliar.
+
+\subsection{Estatísticas descritivas}
+
+A Tabela~\ref{tab:descritiva} compara os municípios que receberam polo a
+partir de 2013 com os nunca tratados antes do tratamento, e a
+Figura~\ref{fig:tendencias} mostra a taxa média de internações por grupo de
+coorte ao longo do período. As diferenças nessas comparações descrevem
+associações, não efeitos.
+
+% PREENCHER (autores): descrever o que a Tabela e a Figura mostram.
+
+\tabelacaderno{Características dos municípios antes do tratamento, por grupo}%
+  {tab:descritiva}{tab01_descritiva}%
+  {Médias e desvios-padrão. Tratados = primeiro polo entre 2013 e 2024. CV/DM = doenças hipertensivas, AVC e diabetes.}
+
+\figuracaderno{Taxa média de internações por doenças hipertensivas, AVC e diabetes, por grupo de coorte, 2008--2024}%
+  {fig:tendencias}{fig03_tendencias}{\textwidth}%
+  {Internações por 10 mil habitantes, por município de residência.}

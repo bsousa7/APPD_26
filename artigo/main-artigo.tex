@@ -5,17 +5,43 @@
 %% adaptacao (margens de 2,5 cm, sem pre-textuais de dissertacao) fica aqui.
 %%
 %% Compilar:  latexmk -xelatex main-artigo.tex   (ler main-artigo.log depois)
+%% Tabelas e figuras vem de ../outputs/ (geradas pelo caderno 02): nunca
+%% redigitar numeros (CLAUDE.md, regra 8).
 %%=============================================================================
 \input{config/nivel}
 \documentclass[\NivelTrabalho,secaocontinua,links]{idp}
 
-\usepackage{booktabs}
-\usepackage{siunitx}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
+\usepackage{adjustbox}  % limita tabelas do caderno a largura do texto
 \graphicspath{{../outputs/figuras/}}
 
 \addbibresource{referencias.bib}
 \input{config/dados}   % titulo, programa: fonte unica dos metadados
+
+%% Tabela vinda do caderno: titulo, rotulo, arquivo, fonte e nota
+%% \tabelacaderno{titulo}{rotulo}{arquivo sem .tex}{nota}
+\newcommand{\FonteDados}{Elaboração própria a partir de SIH/SUS e CNES (DATASUS) e IBGE.}
+\newcommand{\tabelacaderno}[4]{%
+  \begin{table}[htbp]
+    \caption{#1}\label{#2}
+    \centering
+    \begin{elemento}\small
+      \adjustbox{max width=\textwidth}{\input{../outputs/tabelas/#3.tex}}
+    \end{elemento}
+    \fonte{\FonteDados}
+    \if\relax\detokenize{#4}\relax\else\nota{#4}\fi
+  \end{table}}
+%% \figuracaderno{titulo}{rotulo}{arquivo .png}{largura}{nota}
+\newcommand{\figuracaderno}[5]{%
+  \begin{figure}[htbp]
+    \caption{#1}\label{#2}
+    \centering
+    \begin{elemento}
+      \includegraphics[width=#4]{#3}
+    \end{elemento}
+    \fonte{\FonteDados}
+    \if\relax\detokenize{#5}\relax\else\nota{#5}\fi
+  \end{figure}}
 
 \begin{document}
 \newgeometry{margin=2.5cm}   % margens exigidas para o artigo (orientacoes, secao 5)
@@ -23,11 +49,12 @@
 
 %% ---- Bloco de titulo do artigo (substitui capa e folha de rosto) ----------
 \begin{center}
-  {\large\bfseries \TituloTrabalho}\\[6pt]
-  % PREENCHER: nomes completos dos integrantes, separados por ponto e virgula
-  \NomeAutor\\[3pt]
-  Avaliação de Políticas Públicas com Dados --- \NomePrograma, \NomeInstituicao\\
-  \LocalTrabalho, \AnoTrabalho
+  {\large\bfseries \TituloTrabalho\par}
+  \vspace{6pt}
+  {\NomeAutor\par}   % integrantes: \autor{} em config/dados.tex
+  \vspace{3pt}
+  {Avaliação de Políticas Públicas com Dados --- \NomePrograma, \NomeInstituicao\par}
+  {\LocalTrabalho, \AnoTrabalho\par}
 \end{center}
 
 \input{pretextual/resumo}     % ate 250 palavras + palavras-chave
@@ -45,5 +72,5 @@
 
 \postextual
 \referencias
-\input{postextual/apendices}  % opcional: dicionario de variaveis, link do repositorio
+\input{postextual/apendices}  % tabelas e figuras complementares, repositorio
 \end{document}

@@ -325,3 +325,19 @@ def test_unificar_distrito_federal():
     df = pd.DataFrame({"cod6": ["530010", "530040", "120040"], "ano": [2015] * 3, "n": [1, 2, 3]})
     out = somar_por_municipio(df, ["cod6", "ano"], ["n"]).set_index("cod6")["n"].to_dict()
     assert out == {"530010": 3, "120040": 3}
+
+
+def test_exportar_tabela_para_o_artigo(tmp_path):
+    from appd.estimacao import exportar_tabela
+
+    df = pd.DataFrame({"metodo": ["IPW", "% teste"], "estimativa": [-0.3586, 1234.5],
+                       "n": [978.0, 5241.0], "interno": [1, 2]})
+    exportar_tabela(df, tmp_path, "t", decimais=2, rotulos={"metodo": "Método", "n": "N"},
+                    colunas=["metodo", "estimativa", "n"])
+    tex = (tmp_path / "t.tex").read_text()
+    assert "Método & estimativa & N" in tex and "interno" not in tex
+    assert "\u22120,36" in tex and "1.234,50" in tex and "5.241" in tex and "5.241,00" not in tex
+    assert "\\% teste" in tex and "{llr}" not in tex and "{lrr}" in tex
+    from appd.estimacao import _numero_br
+    assert [_numero_br(-0.001, 2), _numero_br(-0.4, 0), _numero_br(-2.5, 1)] == ["0,00", "0", "\u22122,5"]
+    assert list(pd.read_csv(tmp_path / "t.csv").columns) == ["metodo", "estimativa", "n", "interno"]

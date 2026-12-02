@@ -20,14 +20,15 @@ Callaway & Sant'Anna). O plano completo está em [`PLANO.md`](PLANO.md).
 |---|---|
 | 0 — Estrutura, ambiente, configuração do Claude Code | Feito (estrutura, `.gitignore`, `requirements.txt`, `CLAUDE.md`, `.claude/settings.json`) |
 | 0.5 — Teste de fumaça dos dados | Caderno `notebooks/00_teste_acesso.ipynb` pronto, **a executar localmente** |
-| 0.6 — LaTeX | Template copiado e adaptado em `artigo/`; **compilação a testar localmente** |
+| 0.6 — LaTeX | Template copiado e adaptado em `artigo/`; compila com `latexmk -xelatex main-artigo.tex` (TeX Live + biblatex-abnt recente, que traz a opção `accite`) |
 | 1 — Pergunta, estimando, DAG | DAG, teste de backdoor e `fig01_dag.png` feitos (a revisar); literatura pendente |
 | 2 — Esqueleto dos cadernos | Feito (`01_extracao`, `02_analise`) |
 | 3 — Extração | **Concluída** (24/11/2026): `01_extracao` executado no Colab em modo completo; painel de 94.707 linhas (5.571 municípios × 17 anos) conferido com o TabNet ([`docs/validacao/`](docs/validacao/)) |
 | 4 — Base analítica e descritiva | `02_analise`, seções 3 e 4, executadas no Colab em 24/11/2026: amostra DiD de 5.241 municípios × 17 anos; base do PSM com 978 tratados (2013–2015) e 2.777 nunca tratados; `tab01`, `fig02`, `fig03` em `outputs/` |
 | 5 — Escore de propensão | **Concluída** no Colab em 02/12/2026 (pareamento 1:1 e 1:5, IPW e duplamente robusto): 978 tratados × 2.767 controles no suporte comum; balanceamento |SMD| < 0,1 após pareamento e IPW; `tab02`, `fig04`, `fig05`, `figA1`, `tabA3`–`tabA5` em `outputs/` |
 | 6 — DiD, robustez, poder e síntese | **Concluída** no Colab em 02/12/2026: estudo de eventos, TWFE, Goodman-Bacon, Callaway & Sant'Anna, placebos, R1–R8, MDE e `tab08_sintese`; todas as figuras e tabelas do artigo em `outputs/` |
-| 7 a 9 | Pendentes |
+| 7 — Artigo | **Em andamento** (02/12/2026): estrutura montada, todas as tabelas e figuras inseridas e citadas; rascunhos de Dados e Estratégia empírica a reescrever pelos autores; Introdução, Resultados (leitura), Robustez (leitura), Discussão, Conclusão e Resumo marcados `[PREENCHER]`; `referencias.bib` vazio até a verificação das fontes |
+| 8 e 9 | Pendentes |
 
 ## Como executar
 

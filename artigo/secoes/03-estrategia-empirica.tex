@@ -1,6 +1,101 @@
 %% Estratégia empírica -- conteúdo exigido (PLANO.md, seção 2.4):
 %% DAG (fig01); hipóteses de identificação (ignorabilidade e suporte comum; tendências paralelas e não antecipação); equações; erros-padrão clusterizados por município; diagnósticos planejados.
+%%
+%% RASCUNHO [IA: Claude Code, a revisar pelos autores]. Descreve o que os
+%% cadernos fazem (PLANO.md, seções 4.2--4.6, e decisões A--G). A defesa das
+%% hipóteses e a crítica do desenho são dos autores.
 \section{Estratégia empírica}
 \label{sec:estrategia-empirica}
 
-% PREENCHER: redação dos autores.
+O estimando é o efeito médio do tratamento sobre os tratados (ATT): a
+diferença, nos municípios que receberam o primeiro polo, entre a taxa de
+internações observada e a que teriam sem o polo. Duas estratégias, com
+hipóteses de identificação distintas, estimam esse parâmetro: o pareamento
+por escore de propensão e as diferenças-em-diferenças com adoção escalonada.
+
+\subsection{Modelo causal}
+
+A Figura~\ref{fig:dag} resume as hipóteses sobre as relações entre
+tratamento, desfecho e covariáveis. Porte populacional, PIB per capita,
+estrutura etária, leitos SUS, equipes de atenção básica, região e taxa de
+internações anterior ao programa afetam tanto a adesão ao programa quanto o
+desfecho e, por isso, são controlados. O nível de atividade física e o
+controle da pressão arterial são mediadores e não entram como controle; o
+volume de atendimentos na atenção básica após a implantação é um colisor e
+também fica de fora. O caderno verifica que o conjunto de controle satisfaz o
+critério da porta dos fundos no grafo.
+% TODO: referência -- Pearl (critério da porta dos fundos), se citado.
+
+\figuracaderno{Grafo acíclico direcionado das hipóteses de identificação}%
+  {fig:dag}{fig01_dag}{0.95\textwidth}%
+  {D = primeiro polo; Y = internações por doenças hipertensivas, AVC e diabetes por 10 mil habitantes.}
+
+\subsection{Pareamento por escore de propensão}
+
+A amostra transversal reúne os municípios com primeiro polo entre 2013 e 2015
+(tratados) e os nunca tratados (controles). O escore de propensão
+$e(X_i) = \Pr(D_i = 1 \mid X_i)$ é estimado por regressão logística, com as
+covariáveis de 2010 e a região; um classificador de \textit{gradient
+boosting} calibrado serve de comparação (Apêndice B). Municípios com escore
+fora de $[0{,}05;\,0{,}95]$ ou da região de sobreposição saem da amostra
+(suporte comum). O desfecho é a variação da taxa de internações entre as
+médias de 2010--2012 e de 2016--2018,
+$\Delta Y_i = \bar{Y}_{i,2016\text{--}2018} - \bar{Y}_{i,2010\text{--}2012}$,
+o que torna o estimador um pareamento sobre diferenças. Quatro estimadores do
+ATT são reportados: vizinho mais próximo 1:1 e 1:5, com reposição e
+\textit{caliper} de 0,2 desvio-padrão do logit do escore; ponderação pelo
+inverso da probabilidade com pesos ATT (controles com peso
+$e(X_i)/[1-e(X_i)]$); e o estimador duplamente robusto (AIPW). O
+balanceamento é avaliado pela diferença média padronizada (SMD) antes e
+depois do ajuste. Os intervalos de confiança vêm de \textit{bootstrap} com
+1.000 réplicas que repetem todo o procedimento (escore, suporte e
+estimação), pelo método do percentil.
+% TODO: referência -- Rosenbaum e Rubin (1983); Austin (2011) para o caliper.
+
+A hipótese de identificação é a ignorabilidade condicional,
+$\{Y_i(0), Y_i(1)\} \perp D_i \mid X_i$, com suporte comum,
+$0 < e(X_i) < 1$.
+
+\subsection{Diferenças-em-diferenças}
+
+O painel cobre 2008 a 2024 e inclui os municípios das coortes de 2013 a 2024
+e os nunca tratados. O modelo de efeitos fixos bidirecionais (TWFE) é
+\begin{equation}
+  Y_{it} = \alpha_i + \lambda_t + \beta\, D_{it} + \varepsilon_{it},
+  \label{eq:twfe}
+\end{equation}
+em que $\alpha_i$ e $\lambda_t$ são efeitos fixos de município e de ano e
+$D_{it}$ indica se o município já tem polo no ano~$t$. O estudo de eventos
+substitui $D_{it}$ por indicadores de tempo relativo ao primeiro polo,
+$k = t - g_i$, de $-4$ a $+6$, com os anos fora da janela agrupados nas
+pontas e $k = -1$ como referência:
+\begin{equation}
+  Y_{it} = \alpha_i + \lambda_t + \sum_{k \neq -1} \delta_k\,
+  \mathbf{1}[t - g_i = k] + \varepsilon_{it}.
+  \label{eq:eventos}
+\end{equation}
+Os erros-padrão são agrupados por município. Um teste de Wald conjunto
+verifica se os coeficientes anteriores ao tratamento ($k = -4, -3, -2$) são
+nulos.
+
+Com adoção escalonada e efeitos heterogêneos, o $\beta$ da
+Equação~\eqref{eq:twfe} é uma média ponderada de comparações $2 \times 2$
+que inclui municípios já tratados como controles. A decomposição de
+Goodman-Bacon mostra o peso de cada tipo de comparação. O estimador de
+Callaway e Sant'Anna evita esse problema: estima um efeito para cada coorte
+$g$ e ano $t$,
+\begin{equation}
+  ATT(g,t) = \mathbb{E}[Y_t - Y_{b} \mid G = g]
+           - \mathbb{E}[Y_t - Y_{b} \mid C = 1],
+  \label{eq:cs}
+\end{equation}
+usando como controle apenas os nunca tratados ($C = 1$) e, como período-base
+$b$, o ano anterior (período-base variável), e agrega os $ATT(g,t)$ em um
+efeito médio, por coorte e por tempo desde o tratamento.
+[CONFERIR: tipo de erro-padrão reportado pelo pacote \texttt{differences}.]
+% TODO: referência -- Goodman-Bacon (2021); Callaway e Sant'Anna (2021).
+
+As hipóteses de identificação são tendências paralelas não condicionais (o
+estimador é aplicado sem covariáveis) entre cada coorte e os nunca tratados
+na ausência do programa, e ausência de antecipação. A Seção~\ref{sec:robustez} descreve os placebos e as
+especificações alternativas.
