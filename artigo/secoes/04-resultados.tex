@@ -13,17 +13,13 @@ estimadores.
 
 \subsection{Escore de propensão}
 
-A Figura~\ref{fig:suporte} mostra a distribuição do escore nos dois grupos e
-a região de suporte comum, e a Figura~\ref{fig:loveplot} e a
+A Figura~\ref{fig:suporte} (Apêndice B) mostra a distribuição do escore nos
+dois grupos e a região de suporte comum, e a Figura~\ref{fig:loveplot} e a
 Tabela~\ref{tab:balanceamento} mostram o balanceamento das covariáveis antes
 e depois do ajuste.
 
 % PREENCHER (autores): sobreposição, municípios fora do suporte (Tabela A),
 % balanceamento alcançado em cada estimador.
-
-\figuracaderno{Distribuição do escore de propensão por grupo e suporte comum}%
-  {fig:suporte}{fig04_suporte_comum}{0.85\textwidth}%
-  {Tratados = primeiro polo entre 2013 e 2015; controles = nunca tratados. Escore estimado por regressão logística.}
 
 \figuracaderno{Diferença média padronizada das covariáveis antes e depois do ajuste}%
   {fig:loveplot}{fig05_loveplot}{0.85\textwidth}%
@@ -40,9 +36,9 @@ e depois do ajuste.
 
 A Tabela~\ref{tab:twfe} apresenta a estimativa do modelo TWFE da
 Equação~\eqref{eq:twfe}, e a Figura~\ref{fig:eventos} o estudo de eventos da
-Equação~\eqref{eq:eventos}. A Figura~\ref{fig:bacon} mostra a decomposição de
-Goodman-Bacon. A Tabela~\ref{tab:cs} e a Figura~\ref{fig:cs-evento}
-apresentam o estimador de Callaway e Sant'Anna, agregado no efeito médio, por
+Equação~\eqref{eq:eventos}. A Figura~\ref{fig:bacon} (Apêndice B) mostra a
+decomposição de Goodman-Bacon. A Tabela~\ref{tab:cs} e a
+Figura~\ref{fig:cs-evento} (Apêndice B) apresentam o estimador de Callaway e Sant'Anna, agregado no efeito médio, por
 coorte e por tempo desde o tratamento.
 
 % PREENCHER (autores): pré-tendências (teste de Wald), estimativa TWFE,
@@ -56,17 +52,9 @@ coorte e por tempo desde o tratamento.
   {fig:eventos}{fig06_estudo_eventos}{0.85\textwidth}%
   {Referência: $k = -1$. Extremos agrupados em $k \le -4$ e $k \ge 6$. Barras: IC de 95\%, erros agrupados por município.}
 
-\figuracaderno{Decomposição de Goodman-Bacon da estimativa TWFE}%
-  {fig:bacon}{fig07_bacon}{0.85\textwidth}%
-  {Cada ponto é uma comparação $2 \times 2$; a média ponderada das comparações reproduz a estimativa TWFE.}
-
 \tabelacaderno{Efeito do primeiro polo: estimador de Callaway e Sant'Anna}%
   {tab:cs}{tab04_cs}%
   {Controles: nunca tratados; período-base variável. Agregação simples e por coorte. IC de 95\%.}
-
-\figuracaderno{Efeito por tempo desde o primeiro polo (Callaway e Sant'Anna)}%
-  {fig:cs-evento}{fig08_cs_evento}{0.85\textwidth}%
-  {Controles: nunca tratados. Barras: IC de 95\%.}
 
 \subsection{Síntese}
 

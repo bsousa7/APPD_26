@@ -1,26 +1,19 @@
 %% Discussão e limitações -- conteúdo exigido (PLANO.md, seção 2.4):
 %% O que se pode e o que não se pode afirmar; SUTVA (transbordamento); erro de medida no tratamento; ameaças à identificação. TEXTO DOS AUTORES.
-%% Texto dos autores (02/12/2026). Números via \valor{} (caderno 02).
+%% Texto dos autores (versão revisada de 02/12/2026). Números via \valor{} (caderno 02).
 %%
 %% REVISAR (Claude Code, só forma e consistência):
-%% - "414 municípios" contava também municípios fora da amostra (polo já em
-%%   2011--2012). Na amostra DiD o número é \valor{nPerdeuPoloDiD} (é a
-%%   diferença de municípios entre a análise principal e a R1 na Tabela de
-%%   robustez); o texto agora usa esse número. No painel todo:
-%%   \valor{nPerdeuPoloTodos};
-%% - placebo condicional: "explicam aquela associação" é afirmação forte; o IC
-%%   condicional ([\valor{placeboApendCScovInf}; \valor{placeboApendCScovSup}])
-%%   ainda contém a estimativa incondicional; "Esse padrão", na frase seguinte,
-%%   passou a se referir ao resultado condicional -- conferir o encadeamento;
-%% - o estimador principal (C&S do desfecho) é incondicional: se as covariáveis
-%%   explicam o placebo, cabe dizer por que o desfecho principal não foi também
-%%   estimado com covariáveis;
-%% - a revisão também apontou k = +11 no estudo de eventos C&S (identificado
-%%   só pela coorte 2013 em 2024) e a estimativa ponderada pela população
-%%   (\valor{robPonderado}); decidir se entram;
-%% - SUTVA (uso do polo por moradores de municípios vizinhos) é conteúdo
-%%   exigido (PLANO.md, 2.4) e não aparece no texto;
-%% - os três mecanismos do segundo parágrafo não têm referência.
+%% - "evitar restrições de sobreposição entre as doze coortes": o placebo
+%%   condicional (Tabela de placebos) usou todos os municípios do painel, sem
+%%   perda de amostra. Conferir se o argumento se sustenta; alternativa é
+%%   incluir no caderno 02 o C&S do desfecho principal com covariáveis
+%%   (nova linha na Tabela de robustez, exige reexecutar o caderno);
+%% - k = +11 remete à Tabela A8 porque não há chave \valor para esse ponto;
+%% - "cuja influência é descartada pela estabilidade da R8": R8 mostra que a
+%%   estimativa não muda sem 2020--2024; "descartada" é forte;
+%% - os três mecanismos do segundo parágrafo seguem sem referência (ver
+%%   docs/referencias_candidatas.md);
+%% - estimativa ponderada pela população (\valor{robPonderado}) não é comentada.
 \section{Discussão e limitações}
 \label{sec:discussao-limitacoes}
 
@@ -52,32 +45,30 @@ polo não garante oferta ininterrupta de profissionais de educação física,
 insumos ou integração efetiva com as equipes de atenção básica.
 % TODO: referência -- evidências para os três mecanismos.
 
-Quatro limitações metodológicas devem ser ponderadas na interpretação das
-estimativas. Primeira, o erro de medida no tratamento: a variável de
-exposição baseia-se no registro administrativo do estabelecimento tipo 74 no
-CNES em dezembro de cada ano. Conforme documentado, \valor{nPerdeuPoloDiD}
-municípios da amostra deixam de apresentar polo ativo no cadastro em anos
-posteriores à implantação. Embora a especificação R1 (restrita a polos
-estáveis) confirme o resultado nulo (\valor{robPoloEstavel}; IC 95\%:
-[\valor{robPoloEstavelInf}; \valor{robPoloEstavelSup}]), o descompasso entre
-repasses financeiros de habilitação, funcionamento efetivo e atualização
-cadastral no CNES pode atenuar as estimativas na direção de zero. Segunda, o
-teste placebo com internações por apendicite apresentou coeficiente positivo
-e significante (\valor{placeboApendCS} no Callaway e Sant'Anna). Contudo, ao
-condicionar as tendências paralelas às covariáveis de 2010
-(Tabela~\ref{tab:placebos}), a estimativa cai pela metade e perde
-significância estatística (\valor{placeboApendCScov}; IC 95\%:
-[\valor{placeboApendCScovInf}; \valor{placeboApendCScovSup}]), indicando que
-diferenças regionais e de infraestrutura assistencial explicam aquela
-associação. Esse padrão
-sugere que municípios aderentes podem ter experimentado expansão paralela na
-capacidade diagnóstica, na regulação de urgência ou na oferta assistencial
-do SUS, o que elevaria o registro geral de internações e poderia mascarar
-eventuais reduções nas causas evitáveis. Terceira, o estudo de eventos de
-Callaway e Sant'Anna exibe uma oscilação pré-tratamento isolada em $k = -4$
-(\valor{eventoCSmenosQuatro}), embora os demais períodos anteriores ao
-programa sejam estatisticamente nulos. Quarta, a pandemia de COVID-19
-provocou retração abrupta nas internações em 2020--2021 em todas as coortes;
-contudo, o truncamento do painel em 2019 (R8) confirma a estabilidade da
-conclusão principal (\valor{robAteDezenove}; IC 95\%:
-[\valor{robAteDezenoveInf}; \valor{robAteDezenoveSup}]).
+Cinco limitações metodológicas devem ser ponderadas. Primeira, o erro de
+medida no tratamento: \valor{nPerdeuPoloDiD} municípios da amostra deixam de
+registrar polo ativo no CNES em anos posteriores à implantação. Embora a
+especificação R1 (polos estáveis) confirme o resultado nulo
+(\valor{robPoloEstavel}), o descompasso entre repasses de habilitação e
+atualização cadastral pode atenuar o efeito estimado. Segunda, o teste
+placebo com apendicite exibiu coeficiente positivo no modelo incondicional
+(\valor{placeboApendCS}), mas perde significância estatística ao condicionar
+às covariáveis de 2010 (\valor{placeboApendCScov}; IC 95\%:
+[\valor{placeboApendCScovInf}; \valor{placeboApendCScovSup}]). Esse resultado
+sugere que diferenças regionais e de infraestrutura assistencial explicam
+parte da associação espúria com internações cirúrgicas agudas, ainda que o
+intervalo de confiança não permita descartar totalmente uma expansão paralela
+da oferta hospitalar nos municípios aderentes; manteve-se a especificação
+incondicional como referência principal no painel para preservar a
+comparabilidade direta com o TWFE e evitar restrições de sobreposição entre
+as doze coortes, delegando o ajuste por observáveis às estimativas de escore
+de propensão e AIPW. Terceira, o estudo de eventos de Callaway e Sant'Anna
+apresenta oscilação pré-tratamento pontual em $k = -4$
+(\valor{eventoCSmenosQuatro}) e estimativa imprecisa no extremo
+pós-tratamento $k = +11$ (Tabela~\ref{tab:cs-evento}), identificada apenas
+pela coorte de 2013 em 2024. Quarta, a possível violação da hipótese de ausência
+de interferência (SUTVA): o uso de polos por residentes de municípios
+vizinhos não tratados pode gerar transbordamento espacial e atenuar as
+estimativas. Quinta, a retração de internações na pandemia de COVID-19
+(2020--2021), cuja influência é descartada pela estabilidade da
+especificação R8 truncada em 2019 (\valor{robAteDezenove}).
