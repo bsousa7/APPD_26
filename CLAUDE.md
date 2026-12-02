@@ -36,7 +36,7 @@ e `pysus.ftp.sim(...)`, com `source="origin"` (FTP do DATASUS). O wrapper fica e
 ## Comandos
 - Testes das funções auxiliares: `python -m pytest tests -q`
 - Executar caderno: `jupyter nbconvert --to notebook --execute --inplace notebooks/02_analise.ipynb`
-- Compilar artigo: `cd artigo && latexmk -xelatex main-artigo.tex` (ler o .log depois)
+- Compilar artigo: executar `notebooks/03_artigo.ipynb` (confere resultados, compila e lê o log) ou `cd artigo && latexmk -xelatex main-artigo.tex`
 
 ## Ao terminar uma tarefa
 Resumir o que mudou, o que o autor precisa revisar e lembrar de registrar a

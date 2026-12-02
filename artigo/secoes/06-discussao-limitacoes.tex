@@ -8,9 +8,13 @@
 %%   diferença de municípios entre a análise principal e a R1 na Tabela de
 %%   robustez); o texto agora usa esse número. No painel todo:
 %%   \valor{nPerdeuPoloTodos};
-%% - o placebo de apendicite com covariáveis de 2010 (nova linha na Tabela de
-%%   placebos: \valor{placeboApendCScov}; IC [\valor{placeboApendCScovInf};
-%%   \valor{placeboApendCScovSup}]) ainda não é discutido;
+%% - placebo condicional: "explicam aquela associação" é afirmação forte; o IC
+%%   condicional ([\valor{placeboApendCScovInf}; \valor{placeboApendCScovSup}])
+%%   ainda contém a estimativa incondicional; "Esse padrão", na frase seguinte,
+%%   passou a se referir ao resultado condicional -- conferir o encadeamento;
+%% - o estimador principal (C&S do desfecho) é incondicional: se as covariáveis
+%%   explicam o placebo, cabe dizer por que o desfecho principal não foi também
+%%   estimado com covariáveis;
 %% - a revisão também apontou k = +11 no estudo de eventos C&S (identificado
 %%   só pela coorte 2013 em 2024) e a estimativa ponderada pela população
 %%   (\valor{robPonderado}); decidir se entram;
@@ -59,7 +63,13 @@ estáveis) confirme o resultado nulo (\valor{robPoloEstavel}; IC 95\%:
 repasses financeiros de habilitação, funcionamento efetivo e atualização
 cadastral no CNES pode atenuar as estimativas na direção de zero. Segunda, o
 teste placebo com internações por apendicite apresentou coeficiente positivo
-e significante (\valor{placeboApendCS} no Callaway e Sant'Anna). Esse padrão
+e significante (\valor{placeboApendCS} no Callaway e Sant'Anna). Contudo, ao
+condicionar as tendências paralelas às covariáveis de 2010
+(Tabela~\ref{tab:placebos}), a estimativa cai pela metade e perde
+significância estatística (\valor{placeboApendCScov}; IC 95\%:
+[\valor{placeboApendCScovInf}; \valor{placeboApendCScovSup}]), indicando que
+diferenças regionais e de infraestrutura assistencial explicam aquela
+associação. Esse padrão
 sugere que municípios aderentes podem ter experimentado expansão paralela na
 capacidade diagnóstica, na regulação de urgência ou na oferta assistencial
 do SUS, o que elevaria o registro geral de internações e poderia mascarar

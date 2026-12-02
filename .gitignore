@@ -25,3 +25,6 @@ artigo/*.lgr
 .env
 .claude/settings.local.json
 
+
+# PDF publicado pelo caderno 03 (no Colab, vai para o Drive)
+outputs/artigo/
