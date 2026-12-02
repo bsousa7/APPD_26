@@ -24,7 +24,8 @@ controle da pressão arterial são mediadores e não entram como controle; o
 volume de atendimentos na atenção básica após a implantação é um colisor e
 também fica de fora. O caderno verifica que o conjunto de controle satisfaz o
 critério da porta dos fundos no grafo.
-% TODO: referência -- Pearl (critério da porta dos fundos), se citado.
+% TODO: referência -- Pearl (critério da porta dos fundos), se citado; não está
+% na lista verificada (PLANO.md, seção 13).
 
 \figuracaderno{Grafo acíclico direcionado das hipóteses de identificação}%
   {fig:dag}{fig01_dag}{0.95\textwidth}%
@@ -34,7 +35,7 @@ critério da porta dos fundos no grafo.
 
 A amostra transversal reúne os municípios com primeiro polo entre 2013 e 2015
 (tratados) e os nunca tratados (controles). O escore de propensão
-$e(X_i) = \Pr(D_i = 1 \mid X_i)$ é estimado por regressão logística, com as
+$e(X_i) = \Pr(D_i = 1 \mid X_i)$ \parencite{rosenbaum1983} é estimado por regressão logística, com as
 covariáveis de 2010 e a região; um classificador de \textit{gradient
 boosting} calibrado serve de comparação (Apêndice B). Municípios com escore
 fora de $[0{,}05;\,0{,}95]$ ou da região de sobreposição saem da amostra
@@ -50,7 +51,8 @@ balanceamento é avaliado pela diferença média padronizada (SMD) antes e
 depois do ajuste. Os intervalos de confiança vêm de \textit{bootstrap} com
 1.000 réplicas que repetem todo o procedimento (escore, suporte e
 estimação), pelo método do percentil.
-% TODO: referência -- Rosenbaum e Rubin (1983); Austin (2011) para o caliper.
+% TODO: referência -- Austin (2011) para o caliper de 0,2 DP, se citado; não está
+% na lista verificada (PLANO.md, seção 13).
 
 A hipótese de identificação é a ignorabilidade condicional,
 $\{Y_i(0), Y_i(1)\} \perp D_i \mid X_i$, com suporte comum,
@@ -74,15 +76,16 @@ pontas e $k = -1$ como referência:
   \mathbf{1}[t - g_i = k] + \varepsilon_{it}.
   \label{eq:eventos}
 \end{equation}
-Os erros-padrão são agrupados por município. Um teste de Wald conjunto
+Os erros-padrão são agrupados por município, o que permite correlação serial
+dos erros dentro de cada município \parencite{bertrand2004}. Um teste de Wald conjunto
 verifica se os coeficientes anteriores ao tratamento ($k = -4, -3, -2$) são
 nulos.
 
 Com adoção escalonada e efeitos heterogêneos, o $\beta$ da
 Equação~\eqref{eq:twfe} é uma média ponderada de comparações $2 \times 2$
 que inclui municípios já tratados como controles. A decomposição de
-Goodman-Bacon mostra o peso de cada tipo de comparação. O estimador de
-Callaway e Sant'Anna evita esse problema: estima um efeito para cada coorte
+\citeonline{goodmanbacon2021} mostra o peso de cada tipo de comparação. O estimador de
+\citeonline{callaway2021} evita esse problema: estima um efeito para cada coorte
 $g$ e ano $t$,
 \begin{equation}
   ATT(g,t) = \mathbb{E}[Y_t - Y_{b} \mid G = g]
@@ -93,7 +96,6 @@ usando como controle apenas os nunca tratados ($C = 1$) e, como período-base
 $b$, o ano anterior (período-base variável), e agrega os $ATT(g,t)$ em um
 efeito médio, por coorte e por tempo desde o tratamento.
 [CONFERIR: tipo de erro-padrão reportado pelo pacote \texttt{differences}.]
-% TODO: referência -- Goodman-Bacon (2021); Callaway e Sant'Anna (2021).
 
 As hipóteses de identificação são tendências paralelas não condicionais (o
 estimador é aplicado sem covariáveis) entre cada coorte e os nunca tratados
