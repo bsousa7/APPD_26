@@ -25,7 +25,7 @@ Callaway & Sant'Anna). O plano completo está em [`PLANO.md`](PLANO.md).
 | 2 — Esqueleto dos cadernos | Feito (`01_extracao`, `02_analise`) |
 | 3 — Extração | **Concluída** (24/11/2026): `01_extracao` executado no Colab em modo completo; painel de 94.707 linhas (5.571 municípios × 17 anos) conferido com o TabNet ([`docs/validacao/`](docs/validacao/)) |
 | 4 — Base analítica e descritiva | `02_analise`, seções 3 e 4, executadas no Colab em 24/11/2026: amostra DiD de 5.241 municípios × 17 anos; base do PSM com 978 tratados (2013–2015) e 2.777 nunca tratados; `tab01`, `fig02`, `fig03` em `outputs/` |
-| 5 — Escore de propensão | Executada no Colab em 02/12/2026: 978 tratados × 2.767 controles no suporte comum; balanceamento |SMD| < 0,1 após pareamento e IPW; `tab02`, `fig04`, `fig05`, `figA1`, `tabA3`–`tabA5` em `outputs/` |
+| 5 — Escore de propensão | Acréscimos (pareamento 1:5 e duplamente robusto) **a executar no Colab**. Primeira execução no Colab em 02/12/2026: 978 tratados × 2.767 controles no suporte comum; balanceamento |SMD| < 0,1 após pareamento e IPW; `tab02`, `fig04`, `fig05`, `figA1`, `tabA3`–`tabA5` em `outputs/` |
 | 6 a 9 | Pendentes |
 
 ## Como executar

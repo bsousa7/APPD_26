@@ -88,13 +88,18 @@ def logit(p: np.ndarray) -> np.ndarray:
     return np.log(p / (1 - p))
 
 
-def parear(e: np.ndarray, t: np.ndarray, caliper_dp: float = 0.2) -> dict:
-    """Vizinho mais próximo 1:1, com reposição, no logit do escore.
+def parear(e: np.ndarray, t: np.ndarray, caliper_dp: float = 0.2, vizinhos: int = 1) -> dict:
+    """Vizinhos mais próximos 1:k, com reposição, no logit do escore.
 
     Caliper = `caliper_dp` × desvio-padrão do logit do escore (Austin, 2011).
-    Tratados sem controle dentro do caliper ficam de fora (contados).
-    Devolve índices dos tratados pareados, dos controles correspondentes e
-    pesos de frequência (tratados pareados = 1; controles = nº de vezes usados).
+    Cada tratado recebe até `vizinhos` controles dentro do caliper; tratados sem
+    nenhum controle dentro do caliper ficam de fora (contados em `sem_par`).
+    Devolve:
+    - tratados: índices dos tratados pareados;
+    - pares: para cada tratado pareado, os índices dos seus controles;
+    - controles: todos os controles usados (com repetição);
+    - pesos: tratados pareados = 1; cada controle recebe 1/k_i por uso, onde k_i
+      é o número de controles do tratado i (pesos de balanceamento ATT).
     """
     e, t = np.asarray(e), np.asarray(t)
     le = logit(e)
@@ -102,21 +107,29 @@ def parear(e: np.ndarray, t: np.ndarray, caliper_dp: float = 0.2) -> dict:
     idx_t, idx_c = np.flatnonzero(t == 1), np.flatnonzero(t == 0)
     if len(idx_t) == 0 or len(idx_c) == 0:
         raise ValueError(f"Pareamento impossível: {len(idx_t)} tratados e {len(idx_c)} controles.")
-    vizinhos = NearestNeighbors(n_neighbors=1).fit(le[idx_c].reshape(-1, 1))
-    dist, pos = vizinhos.kneighbors(le[idx_t].reshape(-1, 1))
-    ok = dist[:, 0] <= caliper
-    tratados, controles = idx_t[ok], idx_c[pos[ok, 0]]
+    k = min(vizinhos, len(idx_c))
+    busca = NearestNeighbors(n_neighbors=k).fit(le[idx_c].reshape(-1, 1))
+    dist, pos = busca.kneighbors(le[idx_t].reshape(-1, 1))
+    dentro = dist <= caliper
+    ok = dentro.any(axis=1)
+    pares = [idx_c[pos[i][dentro[i]]] for i in np.flatnonzero(ok)]
+    tratados = idx_t[ok]
     pesos = np.zeros(len(e))
     pesos[tratados] = 1.0
-    np.add.at(pesos, controles, 1.0)
-    return {"tratados": tratados, "controles": controles, "pesos": pesos,
+    for grupo in pares:
+        np.add.at(pesos, grupo, 1.0 / len(grupo))
+    controles = np.concatenate(pares) if pares else np.array([], dtype=int)
+    return {"tratados": tratados, "pares": pares, "controles": controles, "pesos": pesos,
             "caliper": caliper, "sem_par": int((~ok).sum())}
 
 
-def att_pareamento(y: np.ndarray, e: np.ndarray, t: np.ndarray, caliper_dp: float = 0.2) -> float:
-    par = parear(e, t, caliper_dp)
+def att_pareamento(y: np.ndarray, e: np.ndarray, t: np.ndarray, caliper_dp: float = 0.2,
+                   vizinhos: int = 1) -> float:
+    """ATT por pareamento: média, entre tratados pareados, de Y_i menos a média
+    de Y dos seus controles."""
+    par = parear(e, t, caliper_dp, vizinhos)
     y = np.asarray(y, dtype=float)
-    return float(np.mean(y[par["tratados"]] - y[par["controles"]]))
+    return float(np.mean([y[i] - y[c].mean() for i, c in zip(par["tratados"], par["pares"])]))
 
 
 def pesos_ipw_att(e: np.ndarray, t: np.ndarray) -> np.ndarray:
@@ -130,6 +143,22 @@ def att_ipw(y: np.ndarray, e: np.ndarray, t: np.ndarray) -> float:
     y, t = np.asarray(y, dtype=float), np.asarray(t)
     w = pesos_ipw_att(e, t)
     return float(y[t == 1].mean() - np.average(y[t == 0], weights=w[t == 0]))
+
+
+def att_duplamente_robusto(y: np.ndarray, e: np.ndarray, t: np.ndarray, x: pd.DataFrame) -> float:
+    """ATT duplamente robusto (AIPW): regressão do desfecho + pesos do escore.
+
+    m0(X) = regressão linear de Y em X ajustada só nos controles (desfecho
+    previsto sem tratamento). ATT = média nos tratados de [Y − m0(X)] menos a
+    média ponderada (pesos e/(1−e), normalizados) nos controles de [Y − m0(X)].
+    É consistente se o modelo do escore OU o do desfecho estiver correto.
+    """
+    y, t = np.asarray(y, dtype=float), np.asarray(t)
+    xm = np.column_stack([np.ones(len(y)), np.asarray(x, dtype=float)])
+    beta, *_ = np.linalg.lstsq(xm[t == 0], y[t == 0], rcond=None)
+    residuo = y - xm @ beta
+    w = pesos_ipw_att(e, t)
+    return float(residuo[t == 1].mean() - np.average(residuo[t == 0], weights=w[t == 0]))
 
 
 # --------------------------------------------------------------- balanceamento
@@ -159,7 +188,7 @@ def balanceamento(x: pd.DataFrame, t: np.ndarray, pesos: dict[str, np.ndarray | 
 def pipeline_att(dados: pd.DataFrame, continuas: list[str], col_y: str = "delta_taxa",
                  col_t: str = "tratado", modelo: str = "logit",
                  limites: tuple[float, float] = (0.05, 0.95), caliper_dp: float = 0.2,
-                 estimador: str = "pareamento", semente: int = SEMENTE) -> float:
+                 estimador: str = "pareamento", semente: int = SEMENTE, vizinhos: int = 1) -> float:
     """Procedimento completo numa amostra: escore -> suporte comum -> ATT.
 
     Usado no bootstrap: cada réplica reestima o escore, refaz o suporte comum e
@@ -171,7 +200,9 @@ def pipeline_att(dados: pd.DataFrame, continuas: list[str], col_y: str = "delta_
     m = suporte_comum(e, t, limites)
     y = dados[col_y].to_numpy(dtype=float)
     if estimador == "pareamento":
-        return att_pareamento(y[m], e[m], t[m], caliper_dp)
+        return att_pareamento(y[m], e[m], t[m], caliper_dp, vizinhos)
     if estimador == "ipw":
         return att_ipw(y[m], e[m], t[m])
+    if estimador == "dr":
+        return att_duplamente_robusto(y[m], e[m], t[m], x[m])
     raise ValueError(estimador)

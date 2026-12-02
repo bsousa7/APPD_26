@@ -59,12 +59,15 @@ def bootstrap(
     estimativas = np.array(
         [estimador(dados.iloc[rng.integers(0, n, n)]) for _ in range(n_reps)]
     )
+    ponto = estimador(dados)
     return {
-        "estimativa": estimador(dados),
+        "estimativa": ponto,
         "ep": float(np.std(estimativas, ddof=1)),
         "ic_inf": float(np.quantile(estimativas, alpha / 2)),
         "ic_sup": float(np.quantile(estimativas, 1 - alpha / 2)),
         "n_reps": n_reps,
+        # posição da estimativa pontual na distribuição do bootstrap (≈ 0,5 se simétrica)
+        "percentil_ponto": float((estimativas <= ponto).mean()),
     }
 
 

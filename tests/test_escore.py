@@ -81,3 +81,27 @@ def test_sem_suporte_comum_avisa():
     t = np.array([0, 0, 1, 1])
     with pytest.raises(ValueError, match="Sem suporte comum"):
         suporte_comum(e, t)
+
+
+def test_pareamento_k5_e_duplamente_robusto():
+    from appd.escore import att_duplamente_robusto, pipeline_att
+
+    d = _simular(n=3000)
+    x = matriz_x(d, ["x1", "x2"])
+    t, y = d["t"].to_numpy(), d["y"].to_numpy()
+    e = estimar_escore(x, d["t"], "logit")
+    par5 = parear(e, t, vizinhos=5)
+    assert max(len(p) for p in par5["pares"]) == 5
+    # pesos ATT: soma dos pesos dos controles = número de tratados pareados
+    assert np.isclose(par5["pesos"][t == 0].sum(), len(par5["tratados"]))
+    assert abs(att_pareamento(y, e, t, vizinhos=5) - 2.0) < 0.35
+    assert abs(att_duplamente_robusto(y, e, t, x) - 2.0) < 0.2
+
+    # Dupla robustez: escore mal especificado (sem x1), desfecho correto -> DR acerta, IPW erra.
+    e_ruim = estimar_escore(x[["x2"]], d["t"], "logit")
+    assert abs(att_ipw(y, e_ruim, t) - 2.0) > 0.5
+    assert abs(att_duplamente_robusto(y, e_ruim, t, x) - 2.0) < 0.2
+
+    dd = d.rename(columns={"t": "tratado", "y": "delta_taxa"})
+    assert abs(pipeline_att(dd, ["x1", "x2"], estimador="dr") - 2.0) < 0.2
+    assert abs(pipeline_att(dd, ["x1", "x2"], estimador="pareamento", vizinhos=5) - 2.0) < 0.35
