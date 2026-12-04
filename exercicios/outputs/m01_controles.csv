@@ -1,4 +1,4 @@
-variável,papel no DAG,controlar?,justificativa pelo DAG,medida no trabalho final
+variável,papel no DAG,controlar?,justificativa pelo DAG,medida proposta (dados públicos)
 Porte populacional,confundidor,sim,Controlar: causa comum de D e Y; abre um caminho de fundos que precisa ser fechado.,log da população (IBGE)
 PIB per capita,confundidor,sim,Controlar: causa comum de D e Y; abre um caminho de fundos que precisa ser fechado.,log do PIB per capita de 2010 (IBGE)
 Cobertura APS/ESF/NASF,confundidor,sim,Controlar: causa comum de D e Y; abre um caminho de fundos que precisa ser fechado.,equipes de atenção básica por 10 mil hab. em 2010 (CNES)
