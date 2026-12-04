@@ -52,6 +52,18 @@ de dados foi criado ou editado à mão.
 Os cadernos são executados nessa ordem. O `03_artigo` não acessa dados: lê apenas as
 tabelas, figuras e números gravados pelo `02_analise` em `outputs/`.
 
+## Exercícios dos módulos
+
+Entregas parciais da disciplina, em [`exercicios/`](exercicios/). Cada caderno é autossuficiente: baixa os dados do
+[repositório da disciplina](https://github.com/heliomacedofilho/idp_avaliacao_2026) (commit fixado) e grava tabelas e
+figuras em `outputs/exercicios/`.
+
+| Caderno | Exercício |
+|---|---|
+| [`modulo01_dag`](exercicios/modulo01_dag.ipynb) ([Colab](https://colab.research.google.com/github/bsousa7/APPD_26/blob/claude/friendly-mayer-jzxwk1/exercicios/modulo01_dag.ipynb)) | DAG do Programa Academia da Saúde, critério de backdoor e variáveis controladas |
+| [`modulo02_rct`](exercicios/modulo02_rct.ipynb) ([Colab](https://colab.research.google.com/github/bsousa7/APPD_26/blob/claude/friendly-mayer-jzxwk1/exercicios/modulo02_rct.ipynb)) | PROGRESA: efeito sobre a série escolar, balanceamento e poder (90%) |
+| [`modulo03_pareamento`](exercicios/modulo03_pareamento.ipynb) ([Colab](https://colab.research.google.com/github/bsousa7/APPD_26/blob/claude/friendly-mayer-jzxwk1/exercicios/modulo03_pareamento.ipynb)) | Bolsa Família: escores do IFPRI, IPW com gradient boosting e love plots |
+
 ## Como reproduzir
 
 ### Google Colab
@@ -124,6 +136,7 @@ Toda operação aleatória usa a semente 42. As versões das bibliotecas estão 
 
 ```
 notebooks/        00_teste_acesso, 01_extracao, 02_analise, 03_artigo
+exercicios/       exercícios dos módulos 01, 02 e 03
 src/appd/         download, agregacao, armazenamento, analise, escore, did, estimacao
 tests/            testes das funções auxiliares
 data/raw/         vazio (os dados brutos são baixados e descartados pelo caderno 01)

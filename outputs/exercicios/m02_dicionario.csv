@@ -1,0 +1,22 @@
+coluna,tipo,faltantes,valores distintos
+year,int64,0,2
+sex,float64,24,2
+indig,float64,300,2
+dist_sec,float64,0,415
+sc,float64,8453,2
+grc,float64,6549,15
+fam_n,int64,0,21
+min_dist,float64,0,505
+dist_cap,float64,0,505
+poor,object,0,2
+progresa,object,0,2
+hohedu,int64,0,20
+hohwag,float64,0,312
+welfare_index,float64,210,2983
+hohsex,float64,20,2
+hohage,float64,10,83
+age,int64,0,12
+village,int64,0,505
+folnum,int64,0,38625
+grc97,int64,0,15
+sc97,float64,3872,2

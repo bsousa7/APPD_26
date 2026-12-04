@@ -1,6 +1,7 @@
 data/raw/*
 !data/raw/.gitkeep
 data/processed/teste/
+data/exercicios/
 **/__pycache__/
 .ipynb_checkpoints/
 .venv/
