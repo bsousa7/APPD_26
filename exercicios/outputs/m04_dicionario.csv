@@ -1,0 +1,20 @@
+coluna,tipo,faltantes,valores distintos
+n_criancas,int64,0,10
+attend_med,float64,475,20
+dropout_med,float64,1157,14
+grade_now_med,float64,2963,95
+ano,int64,0,2
+cod_dtm,object,0,12594
+grupo_ifpri,object,1969,3
+regiao,int64,0,3
+uf,int64,0,24
+n_criancas_05,int64,0,14
+renda_pc_05,float64,1820,1865
+educ_chefe_m_05,float64,8950,13
+educ_chefe_f_05,float64,5634,13
+idade_chefe_m_05,float64,4982,78
+idade_chefe_f_05,float64,378,82
+sitdom_05,float64,410,2
+grupo,object,0,3
+pos,int64,0,2
+tratado,int64,0,2
