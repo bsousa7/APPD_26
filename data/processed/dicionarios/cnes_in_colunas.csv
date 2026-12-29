@@ -1,0 +1,31 @@
+coluna,tipo_no_arquivo,usada,descricao,arquivo_de_referencia
+CNES,string,True,Código do estabelecimento no CNES,CNES-IN AC 2010/12
+CODUFMUN,string,True,Município do estabelecimento (código IBGE de 6 dígitos),CNES-IN AC 2010/12
+REGSAUDE,string,False,,CNES-IN AC 2010/12
+MICR_REG,string,False,,CNES-IN AC 2010/12
+DISTRSAN,string,False,,CNES-IN AC 2010/12
+DISTRADM,string,False,,CNES-IN AC 2010/12
+TPGESTAO,string,False,,CNES-IN AC 2010/12
+PF_PJ,string,False,,CNES-IN AC 2010/12
+CPF_CNPJ,string,False,,CNES-IN AC 2010/12
+NIV_DEP,string,False,,CNES-IN AC 2010/12
+CNPJ_MAN,string,False,,CNES-IN AC 2010/12
+ESFERA_A,string,False,,CNES-IN AC 2010/12
+RETENCAO,string,False,,CNES-IN AC 2010/12
+ATIVIDAD,string,False,,CNES-IN AC 2010/12
+NATUREZA,string,False,,CNES-IN AC 2010/12
+CLIENTEL,string,False,,CNES-IN AC 2010/12
+TP_UNID,string,True,Tipo de estabelecimento (74 = Polo Academia da Saúde),CNES-IN AC 2010/12
+TURNO_AT,string,False,,CNES-IN AC 2010/12
+NIV_HIER,string,False,,CNES-IN AC 2010/12
+TERCEIRO,string,False,,CNES-IN AC 2010/12
+COD_CEP,string,False,,CNES-IN AC 2010/12
+VINC_SUS,string,False,,CNES-IN AC 2010/12
+TP_PREST,string,False,,CNES-IN AC 2010/12
+SGRUPHAB,string,True,Código do subgrupo de habilitação/incentivo (conferir na documentação do CNES),CNES-IN AC 2010/12
+CMPT_INI,string,True,Competência inicial da habilitação/incentivo (AAAAMM),CNES-IN AC 2010/12
+CMPT_FIM,string,True,Competência final da habilitação/incentivo (AAAAMM),CNES-IN AC 2010/12
+DTPORTAR,string,False,,CNES-IN AC 2010/12
+PORTARIA,string,False,,CNES-IN AC 2010/12
+MAPORTAR,string,False,,CNES-IN AC 2010/12
+COMPETEN,string,False,,CNES-IN AC 2010/12

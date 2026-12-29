@@ -125,7 +125,7 @@ notebooks/        01_extracao, 02_analise, 03_artigo
 src/appd/         download, agregacao, armazenamento, analise, escore, did, estimacao
 tests/            testes das funções auxiliares
 data/raw/         vazio (os dados brutos são baixados e descartados pelo caderno 01)
-data/processed/   bases agregadas e dicionários de variáveis (gerados pelo caderno 01; no Colab, no Drive)
+data/processed/   bases agregadas, base analítica e dicionários de variáveis gerados pelos cadernos 01 e 02
 outputs/          tabelas (.csv e .tex), figuras (.png) e números citados no artigo
 artigo/           artigo em LaTeX (classe do IDP) e PDF
 docs/             decisões, validação com o TabNet e registro de uso de IA

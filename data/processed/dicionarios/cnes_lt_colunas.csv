@@ -1,0 +1,28 @@
+coluna,tipo_no_arquivo,usada,descricao,arquivo_de_referencia
+CNES,string,True,Código do estabelecimento no CNES,CNES-LT AC 2010/12
+CODUFMUN,string,True,Município do estabelecimento (código IBGE de 6 dígitos),CNES-LT AC 2010/12
+REGSAUDE,string,False,,CNES-LT AC 2010/12
+MICR_REG,string,False,,CNES-LT AC 2010/12
+DISTRSAN,string,False,,CNES-LT AC 2010/12
+DISTRADM,string,False,,CNES-LT AC 2010/12
+TPGESTAO,string,False,,CNES-LT AC 2010/12
+PF_PJ,string,False,,CNES-LT AC 2010/12
+CPF_CNPJ,string,False,,CNES-LT AC 2010/12
+NIV_DEP,string,False,,CNES-LT AC 2010/12
+CNPJ_MAN,string,False,,CNES-LT AC 2010/12
+ESFERA_A,string,False,,CNES-LT AC 2010/12
+ATIVIDAD,string,False,,CNES-LT AC 2010/12
+RETENCAO,string,False,,CNES-LT AC 2010/12
+NATUREZA,string,False,,CNES-LT AC 2010/12
+CLIENTEL,string,False,,CNES-LT AC 2010/12
+TP_UNID,string,True,Tipo de estabelecimento (74 = Polo Academia da Saúde),CNES-LT AC 2010/12
+TURNO_AT,string,False,,CNES-LT AC 2010/12
+NIV_HIER,string,False,,CNES-LT AC 2010/12
+TERCEIRO,string,False,,CNES-LT AC 2010/12
+TP_LEITO,string,False,,CNES-LT AC 2010/12
+CODLEITO,string,False,,CNES-LT AC 2010/12
+QT_EXIST,string,True,Quantidade de leitos existentes,CNES-LT AC 2010/12
+QT_CONTR,string,False,,CNES-LT AC 2010/12
+QT_SUS,string,True,Quantidade de leitos SUS,CNES-LT AC 2010/12
+QT_NSUS,string,False,,CNES-LT AC 2010/12
+COMPETEN,string,False,,CNES-LT AC 2010/12

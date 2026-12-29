@@ -32,3 +32,4 @@ outputs/artigo/
 
 # PDF de trabalho da compilação (o PDF de entrega é artigo/Artigo_<sobrenomes>.pdf)
 artigo/main-artigo.pdf
+data/processed/parciais/

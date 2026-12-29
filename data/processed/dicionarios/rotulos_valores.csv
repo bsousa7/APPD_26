@@ -1,0 +1,11 @@
+variavel,valor,rotulo
+TP_UNID,74,Polo Academia da Saúde
+IDENT,1,AIH normal
+IDENT,5,AIH de longa permanência
+grupo_cid,hipertensao,CID-10 I10–I15
+grupo_cid,avc,CID-10 I60–I69
+grupo_cid,diabetes,CID-10 E10–E14
+grupo_cid,apendicite,CID-10 K35–K38
+grupo_cid,outras,Demais diagnósticos
+incentivo,81.12,Incentivo de custeio do Programa Academia da Saúde
+incentivo,81.13,Incentivo de custeio do Programa Academia da Saúde
