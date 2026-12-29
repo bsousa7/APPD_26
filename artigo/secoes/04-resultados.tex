@@ -1,9 +1,3 @@
-%% Resultados -- conteúdo exigido (PLANO.md, seção 2.4):
-%% Tabelas com estimativa, EP e IC 95\% (tab03, tab04, tab08); love plot (fig05); estudo de eventos (fig06, fig08). Números somente via \texttt{\textbackslash input} de outputs/tabelas.
-%%
-%% ESTRUTURA [IA: Claude Code]: as tabelas e figuras estão inseridas e citadas
-%% na ordem. A descrição e a interpretação dos resultados são dos autores
-%% (CLAUDE.md, regra 6). Não digitar números: remeter às tabelas.
 \section{Resultados}
 \label{sec:resultados}
 
@@ -13,54 +7,60 @@ estimadores.
 
 \subsection{Escore de propensão}
 
-A Figura~\ref{fig:suporte} (Apêndice B) mostra a distribuição do escore nos
-dois grupos e a região de suporte comum, e a Figura~\ref{fig:loveplot} e a
-Tabela~\ref{tab:balanceamento} mostram o balanceamento das covariáveis antes
-e depois do ajuste.
-
-% PREENCHER (autores): sobreposição, municípios fora do suporte (Tabela A),
-% balanceamento alcançado em cada estimador.
+O escore logístico tem discriminação modesta e calibração semelhante à do
+\textit{gradient boosting} (Tabela~\ref{tab:escore-modelos}, no Apêndice B), e a
+sobreposição entre os grupos é ampla: nenhum tratado e poucos controles ficam
+fora do suporte comum (Figura~\ref{fig:suporte} e
+Tabela~\ref{tab:suporte}). Antes do ajuste, as maiores
+diferenças padronizadas estão na região (Sudeste e Nordeste), nas equipes de
+atenção básica, no PIB per capita e na proporção de idosos; depois do
+pareamento 1:1, do 1:5 e da ponderação, todas as covariáveis ficam abaixo do
+limiar de 0,1 (Figura~\ref{fig:loveplot} e
+Tabela~\ref{tab:balanceamento}, no Apêndice B).
 
 \figuracaderno{Diferença média padronizada das covariáveis antes e depois do ajuste}%
-  {fig:loveplot}{fig05_loveplot}{0.85\textwidth}%
+  {fig:loveplot}{fig05_loveplot}{0.7\textwidth}%
   {Linhas verticais em $\pm 0{,}1$.}
 
-\tabelacaderno{Balanceamento das covariáveis: diferença média padronizada}%
-  {tab:balanceamento}{tab02_balanceamento}%
-  {SMD calculada com o desvio-padrão combinado da amostra original.}
-
-% PREENCHER (autores): estimativas do PSM (Tabela~\ref{tab:sintese}) e
-% leitura dos intervalos de bootstrap.
+Nenhum dos quatro estimadores por escore de propensão tem intervalo de 95\%
+que exclua zero (Tabela~\ref{tab:sintese}). O pareamento 1:1 é o menos
+estável: sua estimativa pontual fica longe do centro da distribuição
+\textit{bootstrap}, ao contrário dos demais (Tabela~\ref{tab:psm}, no Apêndice B).
 
 \subsection{Diferenças-em-diferenças}
 
-A Tabela~\ref{tab:twfe} apresenta a estimativa do modelo TWFE da
-Equação~\eqref{eq:twfe}, e a Figura~\ref{fig:eventos} o estudo de eventos da
-Equação~\eqref{eq:eventos}. A Figura~\ref{fig:bacon} (Apêndice B) mostra a
-decomposição de Goodman-Bacon. A Tabela~\ref{tab:cs} e a
-Figura~\ref{fig:cs-evento} (Apêndice B) apresentam o estimador de Callaway e Sant'Anna, agregado no efeito médio, por
-coorte e por tempo desde o tratamento.
-
-% PREENCHER (autores): pré-tendências (teste de Wald), estimativa TWFE,
-% pesos da decomposição, ATT de C&S e efeitos dinâmicos.
-
-\tabelacaderno{Efeito do primeiro polo: modelo de efeitos fixos bidirecionais (TWFE)}%
-  {tab:twfe}{tab03_twfe}%
-  {Desfecho: internações por doenças hipertensivas, AVC e diabetes por 10 mil habitantes. Erros-padrão agrupados por município. IC de 95\%.}
+No estudo de eventos da Equação~\eqref{eq:eventos}
+(Figura~\ref{fig:eventos}), os coeficientes anteriores ao primeiro polo são
+compatíveis com zero, individualmente e no teste conjunto de Wald, o que não
+contraria a hipótese de tendências paralelas; depois do polo, os coeficientes
+oscilam em torno de zero, sem tendência. O modelo TWFE da
+Equação~\eqref{eq:twfe} estima \valor{attTWFE} internação por 10 mil
+habitantes (IC 95\%: [\valor{attTWFEInf}; \valor{attTWFESup}];
+Tabela~\ref{tab:twfe}, no Apêndice B). Na decomposição de \citeonline{goodmanbacon2021}
+(Figura~\ref{fig:bacon} e Tabela~\ref{tab:bacon}, no Apêndice B), as comparações entre
+tratados e nunca tratados concentram a maior parte do peso, e as comparações
+em que coortes precoces servem de controle às tardias têm peso pequeno, o que
+limita o viés do TWFE sob efeitos heterogêneos.
 
 \figuracaderno{Estudo de eventos (TWFE): efeito por ano relativo ao primeiro polo}%
-  {fig:eventos}{fig06_estudo_eventos}{0.85\textwidth}%
+  {fig:eventos}{fig06_estudo_eventos}{0.7\textwidth}%
   {Referência: $k = -1$. Extremos agrupados em $k \le -4$ e $k \ge 6$. Barras: IC de 95\%, erros agrupados por município.}
 
-\tabelacaderno{Efeito do primeiro polo: estimador de Callaway e Sant'Anna}%
-  {tab:cs}{tab04_cs}%
-  {Controles: nunca tratados; período-base variável. Agregação simples e por coorte. IC de 95\%.}
+O estimador de Callaway e Sant'Anna, principal deste trabalho, estima
+\valor{attCS} internação por 10 mil habitantes (IC 95\%: [\valor{attCSInf};
+\valor{attCSSup}]). As estimativas por coorte não seguem padrão sistemático,
+e apenas a coorte de 2023 tem intervalo que exclui zero
+(Tabela~\ref{tab:cs}, no Apêndice B). No estudo de eventos desse estimador
+(Figura~\ref{fig:cs-evento}, no Apêndice B), os coeficientes pré-tratamento oscilam em torno
+de zero, com uma exceção isolada em $k = -4$ (\valor{eventoCSmenosQuatro});
+depois do polo, não há tendência definida.
 
 \subsection{Síntese}
 
-A Tabela~\ref{tab:sintese} reúne as estimativas dos seis estimadores.
-
-% PREENCHER (autores): comparação entre métodos e leitura conjunta.
+A Tabela~\ref{tab:sintese} reúne os seis estimadores. Nenhum deles tem
+intervalo de 95\% que exclua zero, e as estimativas pontuais das
+diferenças-em-diferenças são pequenas diante da taxa média de internações dos
+tratados antes do programa (\valor{taxaBaseTratados} por 10 mil habitantes).
 
 \tabelacaderno{Efeito do Programa Academia da Saúde: síntese dos estimadores}%
   {tab:sintese}{tab08_sintese}%

@@ -7,7 +7,7 @@ Pesquisa (IDP), 2026.
 **Professor:** Prof. Dr. Hélio Bomfim de Macêdo Filho
 **Integrantes:** Bruno Aires de Sousa; Candice Maria Freire Trigueiro Escórcio; Lucas Dornelles Cherobim; Rafael Ayoroa Ramos
 
-**Artigo:** [`artigo/main-artigo.pdf`](artigo/main-artigo.pdf)
+**Artigo:** [`artigo/Artigo_Sousa_Escorcio_Cherobim_Ramos.pdf`](artigo/Artigo_Sousa_Escorcio_Cherobim_Ramos.pdf)
 
 ## Pergunta e desenho
 
@@ -44,10 +44,9 @@ de dados foi criado ou editado à mão.
 
 | Caderno | Conteúdo | Saídas |
 |---|---|---|
-| [`00_teste_acesso`](notebooks/00_teste_acesso.ipynb) | teste de acesso às fontes e varredura nacional do tipo 74 no CNES | — |
 | [`01_extracao`](notebooks/01_extracao.ipynb) | download, seleção, dicionários, construção e validação do painel município × ano | `data/processed/` |
 | [`02_analise`](notebooks/02_analise.ipynb) | DAG, descritiva, escore de propensão, diferenças-em-diferenças, robustez, poder e síntese | `outputs/tabelas/`, `outputs/figuras/` |
-| [`03_artigo`](notebooks/03_artigo.ipynb) | confere os resultados citados no artigo, compila o LaTeX e publica o PDF | `artigo/main-artigo.pdf` |
+| [`03_artigo`](notebooks/03_artigo.ipynb) | confere os resultados citados no artigo, compila o LaTeX e publica o PDF | `artigo/Artigo_Sousa_Escorcio_Cherobim_Ramos.pdf` |
 
 Os cadernos são executados nessa ordem. O `03_artigo` não acessa dados: lê apenas as
 tabelas, figuras e números gravados pelo `02_analise` em `outputs/`.
@@ -61,7 +60,6 @@ Abra os cadernos pelos links abaixo, que carregam a versão atual do repositóri
 - [01_extracao](https://colab.research.google.com/github/bsousa7/APPD_26/blob/claude/friendly-mayer-jzxwk1/notebooks/01_extracao.ipynb)
 - [02_analise](https://colab.research.google.com/github/bsousa7/APPD_26/blob/claude/friendly-mayer-jzxwk1/notebooks/02_analise.ipynb)
 - [03_artigo](https://colab.research.google.com/github/bsousa7/APPD_26/blob/claude/friendly-mayer-jzxwk1/notebooks/03_artigo.ipynb)
-- [00_teste_acesso](https://colab.research.google.com/github/bsousa7/APPD_26/blob/claude/friendly-mayer-jzxwk1/notebooks/00_teste_acesso.ipynb) (opcional)
 
 Em cada caderno, use "Ambiente de execução > Executar tudo". A primeira célula de código
 clona este repositório na sessão e passa a trabalhar em `APPD_26/notebooks/`. A célula de
@@ -123,7 +121,7 @@ Toda operação aleatória usa a semente 42. As versões das bibliotecas estão 
 ## Estrutura do repositório
 
 ```
-notebooks/        00_teste_acesso, 01_extracao, 02_analise, 03_artigo
+notebooks/        01_extracao, 02_analise, 03_artigo
 src/appd/         download, agregacao, armazenamento, analise, escore, did, estimacao
 tests/            testes das funções auxiliares
 data/raw/         vazio (os dados brutos são baixados e descartados pelo caderno 01)
@@ -141,5 +139,6 @@ O diretório `artigo/` deriva do [TemplateLatexIDP](https://github.com/alexlopes
 ## Uso de inteligência artificial
 
 O trabalho seguiu a Política de Uso de Inteligência Artificial do IDP. A declaração de uso
-está no artigo e nos cadernos; o registro das sessões, com prompts e saídas relevantes,
-está em [`docs/ia/`](docs/ia/).
+está no artigo e nos cabeçalhos dos cadernos; o registro do uso por etapa está em
+[`docs/ia/registro-uso-ia.md`](docs/ia/registro-uso-ia.md), e os prompts e as saídas relevantes
+foram guardados pelos autores.

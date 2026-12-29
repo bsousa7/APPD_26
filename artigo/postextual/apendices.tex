@@ -7,10 +7,13 @@ Código, cadernos executados e registro de uso de IA estão disponíveis no
 repositório do trabalho:
 
 \noindent\url{https://github.com/bsousa7/APPD_26}
-% Atualizar se o repositorio for renomeado para TrabalhoFinal_APPD_<sobrenomes>.
 
 \apendice{Tabelas e figuras complementares}
 \label{ap:complementares}
+
+\figuracaderno{Municípios por ano do primeiro Polo Academia da Saúde (coorte)}%
+  {fig:coortes}{fig02_coortes}{\textwidth}%
+  {Polo = estabelecimento do tipo 74 no CNES em dezembro. Exclui municípios com polo em 2011 ou 2012. As contagens são anteriores às demais exclusões da Tabela~\ref{tab:exclusoes} e, por isso, podem diferir ligeiramente da amostra de estimação (\valor{nMunDiD} municípios, dos quais \valor{nNuncaTratados} nunca tratados).}
 
 \tabelacaderno{Construção da amostra: municípios excluídos por regra}%
   {tab:exclusoes}{tabA1_exclusoes}{}
@@ -33,6 +36,10 @@ repositório do trabalho:
 \tabelacaderno{Suporte comum: municípios antes e depois do corte}%
   {tab:suporte}{tabA4_suporte_comum}{}
 
+\tabelacaderno{Balanceamento das covariáveis: diferença média padronizada}%
+  {tab:balanceamento}{tab02_balanceamento}%
+  {SMD calculada com o desvio-padrão combinado da amostra original. Valores da Figura~\ref{fig:loveplot}.}
+
 \tabelacaderno{Estimadores por escore de propensão, com \textit{bootstrap}}%
   {tab:psm}{tabA5_psm_att}%
   {Percentil do ponto: posição da estimativa pontual na distribuição \textit{bootstrap}.}
@@ -40,6 +47,10 @@ repositório do trabalho:
 \tabelacaderno{Estudo de eventos (TWFE): coeficientes}%
   {tab:eventos-coef}{tabA6_estudo_eventos_twfe}%
   {Valores da Figura~\ref{fig:eventos}.}
+
+\tabelacaderno{Efeito do primeiro polo: modelo de efeitos fixos bidirecionais (TWFE)}%
+  {tab:twfe}{tab03_twfe}%
+  {Desfecho: internações por doenças hipertensivas, AVC e diabetes por 10 mil habitantes. Erros-padrão agrupados por município. IC de 95\%.}
 
 \figuracaderno{Decomposição de Goodman-Bacon da estimativa TWFE}%
   {fig:bacon}{fig07_bacon}{0.85\textwidth}%
@@ -49,6 +60,10 @@ repositório do trabalho:
   {tab:bacon}{tabA7_bacon}%
   {Valores da Figura~\ref{fig:bacon}.}
 
+\tabelacaderno{Efeito do primeiro polo: estimador de Callaway e Sant'Anna}%
+  {tab:cs}{tab04_cs}%
+  {Controles: nunca tratados; período-base variável. Agregação simples e por coorte. IC de 95\%.}
+
 \figuracaderno{Efeito por tempo desde o primeiro polo (Callaway e Sant'Anna)}%
   {fig:cs-evento}{fig08_cs_evento}{0.85\textwidth}%
   {Controles: nunca tratados. Barras: IC de 95\%.}
@@ -56,3 +71,7 @@ repositório do trabalho:
 \tabelacaderno{Callaway e Sant'Anna: efeito por tempo desde o primeiro polo}%
   {tab:cs-evento}{tabA8_cs_evento}%
   {Valores da Figura~\ref{fig:cs-evento}.}
+
+\tabelacaderno{Efeito mínimo detectável (poder de 80\%, $\alpha = 5\%$)}%
+  {tab:mde}{tab07_mde}%
+  {MDE $= (z_{0,975} + z_{0,80}) \times \text{EP}$.}

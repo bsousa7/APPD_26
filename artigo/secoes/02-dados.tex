@@ -1,10 +1,3 @@
-%% Dados -- conteúdo exigido (PLANO.md, seção 2.4):
-%% Fontes com link e data de acesso (CNES, SIH/SUS, IBGE); período; cobertura; construção de D, Y e X; decisões de limpeza com contagens; descritivas (tab01, fig02, fig03).
-%%
-%% RASCUNHO [IA: Claude Code, a revisar pelos autores]. Texto descritivo montado
-%% a partir de PLANO.md e docs/decisoes.md (decisões dos autores). Os autores
-%% devem reescrever com a própria voz. Contagens e estatísticas vêm só das
-%% tabelas e figuras do caderno 02 (nenhum número de resultado digitado aqui).
 \section{Dados}
 \label{sec:dados}
 
@@ -27,8 +20,8 @@ de dezembro de 2010. População residente estimada, Produto Interno Bruto (PIB)
 municipal e estrutura etária do Censo 2010 vêm do Sistema IBGE de Recuperação
 Automática (SIDRA), tabelas 6579, 5938 e 1378
 (\url{https://sidra.ibge.gov.br}), e a lista de municípios vem da API de
-localidades do IBGE, com acesso em 24 nov. 2026.
-% TODO: referência -- documentação do CNES, do SIH/SUS e do PySUS, se citadas.
+localidades do IBGE (\url{https://servicodados.ibge.gov.br/api/v1/localidades/municipios}),
+com acesso em 24 nov. 2026.
 
 \subsection{Tratamento}
 
@@ -47,12 +40,8 @@ preexistentes. Por isso, os municípios com polo já em 2011 ou 2012 saem da
 amostra, e as coortes começam em 2013. Os municípios instalados durante o
 período, sem população em algum ano, também saem. A
 Tabela~\ref{tab:exclusoes}, no Apêndice, registra quantos municípios cada
-regra exclui. A Figura~\ref{fig:coortes} mostra o número de municípios em cada
-coorte.
-
-\figuracaderno{Municípios por ano do primeiro Polo Academia da Saúde (coorte)}%
-  {fig:coortes}{fig02_coortes}{\textwidth}%
-  {Polo = estabelecimento do tipo 74 no CNES em dezembro. Exclui municípios com polo em 2011 ou 2012. As contagens são anteriores às demais exclusões da Tabela~\ref{tab:exclusoes} e, por isso, podem diferir ligeiramente da amostra de estimação (\valor{nMunDiD} municípios, dos quais \valor{nNuncaTratados} nunca tratados).}
+regra exclui. A Figura~\ref{fig:coortes}, no Apêndice B, mostra o número de municípios
+em cada coorte.
 
 \subsection{Desfechos}
 
@@ -86,14 +75,19 @@ A Tabela~\ref{tab:descritiva} compara os municípios que receberam polo a
 partir de 2013 com os nunca tratados antes do tratamento, e a
 Figura~\ref{fig:tendencias} mostra a taxa média de internações por grupo de
 coorte ao longo do período. As diferenças nessas comparações descrevem
-associações, não efeitos.
-
-% PREENCHER (autores): descrever o que a Tabela e a Figura mostram.
+associações, não efeitos. Antes do programa, os dois grupos são semelhantes
+em porte populacional, leitos SUS e taxa de internações de 2008--2010; os
+tratados têm PIB per capita menor, proporção de idosos ligeiramente menor e
+mais equipes de atenção básica por habitante. As séries dos grupos de coorte
+e dos nunca tratados evoluem de forma próxima até 2012; a partir de 2013,
+todas caem, com queda mais acentuada em 2020--2021, durante a pandemia de
+covid-19, e recuperação parcial até 2024. As diferenças de nível entre os
+grupos são pequenas diante das variações comuns ao longo do tempo.
 
 \tabelacaderno{Características dos municípios antes do tratamento, por grupo}%
   {tab:descritiva}{tab01_descritiva}%
   {Médias e desvios-padrão. Tratados = primeiro polo entre 2013 e 2024. CV/DM = doenças hipertensivas, AVC e diabetes.}
 
 \figuracaderno{Taxa média de internações por doenças hipertensivas, AVC e diabetes, por grupo de coorte, 2008--2024}%
-  {fig:tendencias}{fig03_tendencias}{\textwidth}%
+  {fig:tendencias}{fig03_tendencias}{0.85\textwidth}%
   {Internações por 10 mil habitantes, por município de residência.}

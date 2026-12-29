@@ -1,8 +1,3 @@
-%% Robustez -- conteúdo exigido (PLANO.md, seção 2.4):
-%% Especificações R1--R8; placebos (tab05); robustez (tab06); poder e MDE (tab07).
-%%
-%% ESTRUTURA [IA: Claude Code]: descrição das especificações (PLANO.md, 4.6) e
-%% tabelas inseridas. A leitura dos resultados é dos autores.
 \section{Robustez}
 \label{sec:robustez}
 
@@ -20,7 +15,14 @@ atribui o tratamento dois anos
 antes do primeiro polo e usa só os anos anteriores ao tratamento real. A
 Tabela~\ref{tab:placebos} apresenta os resultados.
 
-% PREENCHER (autores): leitura dos placebos.
+O placebo de data é compatível com zero. O placebo de desfecho não é: as
+internações por apendicite têm estimativa positiva e estatisticamente
+significante no estimador de Callaway e Sant'Anna (\valor{placeboApendCS};
+IC 95\%: [\valor{placeboApendCSInf}; \valor{placeboApendCSSup}]) e no TWFE
+(\valor{placeboApendTWFE}). Condicionando às covariáveis de 2010, a
+estimativa cai para \valor{placeboApendCScov} e o intervalo passa a incluir
+zero ([\valor{placeboApendCScovInf}; \valor{placeboApendCScovSup}]). A
+Seção~\ref{sec:discussao-limitacoes} discute esse resultado.
 
 \tabelacaderno{Testes placebo}%
   {tab:placebos}{tab05_placebos}%
@@ -39,7 +41,16 @@ em 2014; R8 encerra o painel em 2019, antes da pandemia de covid-19; e a
 R6 do plano de análise, com a mortalidade do Sistema de Informações sobre
 Mortalidade (SIM) como desfecho, não foi realizada.
 
-% PREENCHER (autores): leitura das especificações.
+Em todas as especificações, o intervalo de 95\% inclui zero. Excluir os
+municípios cujo polo deixa de constar no CNES (R1: \valor{robPoloEstavel}),
+os municípios pequenos (R2), usar os ainda não tratados como controle (R4),
+começar as coortes em 2014 (R7) ou encerrar o painel em 2019 (R8:
+\valor{robAteDezenove}) mantém a estimativa próxima da principal. Por
+componente do desfecho (R3), nenhuma estimativa é significante, e a
+ponderação pela população produz a estimativa mais negativa
+(\valor{robPonderado}; IC 95\%: [\valor{robPonderadoInf};
+\valor{robPonderadoSup}]). A especificação R5 está em escala logarítmica e
+não é diretamente comparável às demais.
 
 \tabelacaderno{Especificações alternativas (Callaway e Sant'Anna)}%
   {tab:robustez}{tab06_robustez}%
@@ -47,13 +58,15 @@ Mortalidade (SIM) como desfecho, não foi realizada.
 
 \subsection{Poder estatístico}
 
-A Tabela~\ref{tab:mde} apresenta o efeito mínimo detectável (MDE) de cada
+A Tabela~\ref{tab:mde}, no Apêndice B, apresenta o efeito mínimo detectável (MDE) de cada
 estimador, com poder de 80\% e nível de significância de 5\%
 ($\text{MDE} \approx 2{,}8 \times \text{EP}$), em valor absoluto e como
 percentual da taxa média de internações dos tratados em 2010--2012.
 
-% PREENCHER (autores): o que o MDE permite e não permite afirmar.
+No estimador principal, o MDE é de \valor{mdeCS} internação por 10 mil
+habitantes, ou \valor{mdeCSpct}\% da taxa base; nos estimadores por escore
+de propensão, que usam menos coortes, vai de \valor{mdePSMpctMin}\% a
+\valor{mdePSMpctMax}\%. Reduções acima desses limiares seriam detectadas
+com probabilidade de ao menos 80\%; reduções menores não podem ser
+descartadas por este desenho.
 
-\tabelacaderno{Efeito mínimo detectável (poder de 80\%, $\alpha = 5\%$)}%
-  {tab:mde}{tab07_mde}%
-  {MDE $= (z_{0,975} + z_{0,80}) \times \text{EP}$.}

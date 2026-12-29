@@ -1,19 +1,3 @@
-%% Discussão e limitações -- conteúdo exigido (PLANO.md, seção 2.4):
-%% O que se pode e o que não se pode afirmar; SUTVA (transbordamento); erro de medida no tratamento; ameaças à identificação. TEXTO DOS AUTORES.
-%% Texto dos autores (versão revisada de 02/12/2026). Números via \valor{} (caderno 02).
-%%
-%% REVISAR (Claude Code, só forma e consistência):
-%% - "evitar restrições de sobreposição entre as doze coortes": o placebo
-%%   condicional (Tabela de placebos) usou todos os municípios do painel, sem
-%%   perda de amostra. Conferir se o argumento se sustenta; alternativa é
-%%   incluir no caderno 02 o C&S do desfecho principal com covariáveis
-%%   (nova linha na Tabela de robustez, exige reexecutar o caderno);
-%% - k = +11 remete à Tabela A8 porque não há chave \valor para esse ponto;
-%% - "cuja influência é descartada pela estabilidade da R8": R8 mostra que a
-%%   estimativa não muda sem 2020--2024; "descartada" é forte;
-%% - os três mecanismos do segundo parágrafo seguem sem referência (ver
-%%   docs/referencias_candidatas.md);
-%% - estimativa ponderada pela população (\valor{robPonderado}) não é comentada.
 \section{Discussão e limitações}
 \label{sec:discussao-limitacoes}
 
@@ -34,7 +18,7 @@ engajados nas atividades dos polos.
 Três mecanismos substantivos ajudam a explicar a ausência de impacto
 agregado sobre a morbidade hospitalar. Primeiro, o tempo de maturação
 biológica e epidemiológica: intervenções de promoção da atividade física
-atuam na prevenção primária e secundária, exigindo adesão contínua ao longo
+atuam na prevenção primária e secundária \parencite{warburton2017}, exigindo adesão contínua ao longo
 de vários anos para alterar a trajetória de eventos cardiovasculares graves
 como o AVC. Segundo, a escala de cobertura populacional: a implantação de um
 único polo em um município --- frequentemente em bairros específicos ---
@@ -42,8 +26,9 @@ atinge uma fração limitada da população adulta e idosa hipertensa ou
 diabética, diluindo o efeito no denominador municipal total. Terceiro, a
 heterogeneidade na operacionalização: a existência física e cadastral do
 polo não garante oferta ininterrupta de profissionais de educação física,
-insumos ou integração efetiva com as equipes de atenção básica.
-% TODO: referência -- evidências para os três mecanismos.
+insumos ou integração efetiva com as equipes de atenção básica; no
+levantamento nacional de \citeonline{sa2016}, a contratação de profissionais
+aparece entre as principais dificuldades relatadas pelos gestores.
 
 Cinco limitações metodológicas devem ser ponderadas. Primeira, o erro de
 medida no tratamento: \valor{nPerdeuPoloDiD} municípios da amostra deixam de
@@ -60,8 +45,7 @@ parte da associação espúria com internações cirúrgicas agudas, ainda que o
 intervalo de confiança não permita descartar totalmente uma expansão paralela
 da oferta hospitalar nos municípios aderentes; manteve-se a especificação
 incondicional como referência principal no painel para preservar a
-comparabilidade direta com o TWFE e evitar restrições de sobreposição entre
-as doze coortes, delegando o ajuste por observáveis às estimativas de escore
+comparabilidade direta com o TWFE, delegando o ajuste por observáveis às estimativas de escore
 de propensão e AIPW. Terceira, o estudo de eventos de Callaway e Sant'Anna
 apresenta oscilação pré-tratamento pontual em $k = -4$
 (\valor{eventoCSmenosQuatro}) e estimativa imprecisa no extremo
@@ -70,5 +54,8 @@ pela coorte de 2013 em 2024. Quarta, a possível violação da hipótese de aus�
 de interferência (SUTVA): o uso de polos por residentes de municípios
 vizinhos não tratados pode gerar transbordamento espacial e atenuar as
 estimativas. Quinta, a retração de internações na pandemia de COVID-19
-(2020--2021), cuja influência é descartada pela estabilidade da
-especificação R8 truncada em 2019 (\valor{robAteDezenove}).
+(2020--2021), que não altera a conclusão: a especificação R8, truncada em
+2019, produz estimativa semelhante (\valor{robAteDezenove}). A ponderação
+pela população, por sua vez, gera a estimativa mais negativa
+(\valor{robPonderado}), ainda com intervalo que inclui zero, o que não exclui
+efeitos maiores nos municípios mais populosos.

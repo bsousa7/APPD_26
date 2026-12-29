@@ -29,3 +29,6 @@ artigo/*.lgr
 
 # PDF publicado pelo caderno 03 (no Colab, vai para o Drive)
 outputs/artigo/
+
+# PDF de trabalho da compilação (o PDF de entrega é artigo/Artigo_<sobrenomes>.pdf)
+artigo/main-artigo.pdf
